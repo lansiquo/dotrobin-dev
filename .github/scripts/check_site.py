@@ -11,6 +11,7 @@ carry EXIF, XMP or PNG text metadata, or that cannot be read in full to
 check. External links are not fetched.
 """
 import pathlib
+import re
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -142,6 +143,19 @@ def accent_problems(text):
             for n, line in enumerate(text.splitlines(), 1) if "résumé" in line.lower()]
 
 
+def factory_number_problems(index_text, factory_text):
+    """The homepage factory tag must repeat the merged-PR and release totals in factory.html section 8."""
+    tag = re.search(r"Ships · (\d+) PRs, (\d+) releases", index_text)
+    prs = re.search(r"Pull requests merged since then</th><td>(\d+)", factory_text)
+    rel = re.search(r"Releases since then</th><td>(\d+)", factory_text)
+    if not (tag and prs and rel):
+        return ["factory numbers: cannot find the index.html tag or the factory.html section 8 totals"]
+    if (tag[1], tag[2]) != (prs[1], rel[1]):
+        return [f"factory numbers: index.html says {tag[1]} PRs, {tag[2]} releases; "
+                f"factory.html section 8 says {prs[1]} PRs, {rel[1]} releases"]
+    return []
+
+
 def main():
     site = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "site").resolve()
     problems = []
@@ -192,6 +206,11 @@ def main():
                 tp = pages.get(target)
                 if tp is not None and unquote(u.fragment) not in tp.ids and u.fragment != "top":
                     problems.append(f"{rel}: line {line}: '{ref}' has no id '{u.fragment}'")
+
+    index, factory = site / "index.html", site / "factory.html"
+    if index.exists() and factory.exists():
+        problems += factory_number_problems(index.read_text(encoding="utf-8"),
+                                            factory.read_text(encoding="utf-8"))
 
     sitemap = site / "sitemap.xml"
     if sitemap.exists():
