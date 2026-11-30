@@ -144,15 +144,19 @@ def accent_problems(text):
 
 
 def factory_number_problems(index_text, factory_text):
-    """The homepage factory tag must repeat the merged-PR and release totals in factory.html section 8."""
-    tag = re.search(r"Ships · (\d+) PRs, (\d+) releases", index_text)
-    prs = re.search(r"Pull requests merged since then</th><td>(\d+)", factory_text)
-    rel = re.search(r"Releases since then</th><td>(\d+)", factory_text)
-    if not (tag and prs and rel):
-        return ["factory numbers: cannot find the index.html tag or the factory.html section 8 totals"]
-    if (tag[1], tag[2]) != (prs[1], rel[1]):
-        return [f"factory numbers: index.html says {tag[1]} PRs, {tag[2]} releases; "
-                f"factory.html section 8 says {prs[1]} PRs, {rel[1]} releases"]
+    """The homepage factory tag must repeat the merged-PR and release totals in factory.html section 8.
+
+    HTML comments are ignored, and each pattern must match exactly once."""
+    index_text = re.sub(r"<!--.*?-->", "", index_text, flags=re.S)
+    factory_text = re.sub(r"<!--.*?-->", "", factory_text, flags=re.S)
+    tags = re.findall(r"Ships · (\d+) PRs, (\d+) releases", index_text)
+    prs = re.findall(r"Pull requests merged to November 29, 2026</th><td>(\d+)", factory_text)
+    rel = re.findall(r"Releases to November 29, 2026</th><td>(\d+)", factory_text)
+    if not (len(tags) == len(prs) == len(rel) == 1):
+        return ["factory numbers: need exactly one index.html tag and one each of the factory.html section 8 totals"]
+    if tags[0] != (prs[0], rel[0]):
+        return [f"factory numbers: index.html says {tags[0][0]} PRs, {tags[0][1]} releases; "
+                f"factory.html section 8 says {prs[0]} PRs, {rel[0]} releases"]
     return []
 
 
