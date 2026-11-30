@@ -11,6 +11,7 @@ carry EXIF, XMP or PNG text metadata, or that cannot be read in full to
 check. External links are not fetched.
 """
 import pathlib
+import re
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -142,6 +143,23 @@ def accent_problems(text):
             for n, line in enumerate(text.splitlines(), 1) if "résumé" in line.lower()]
 
 
+def factory_number_problems(index_text, factory_text):
+    """The homepage factory tag must repeat the merged-PR and release totals in factory.html section 8.
+
+    HTML comments are ignored, and each pattern must match exactly once."""
+    index_text = re.sub(r"<!--.*?-->", "", index_text, flags=re.S)
+    factory_text = re.sub(r"<!--.*?-->", "", factory_text, flags=re.S)
+    tags = re.findall(r"Ships · (\d+) PRs, (\d+) releases", index_text)
+    prs = re.findall(r"Pull requests merged to November 29, 2026</th><td>(\d+)", factory_text)
+    rel = re.findall(r"Releases to November 29, 2026</th><td>(\d+)", factory_text)
+    if not (len(tags) == len(prs) == len(rel) == 1):
+        return ["factory numbers: need exactly one index.html tag and one each of the factory.html section 8 totals"]
+    if tags[0] != (prs[0], rel[0]):
+        return [f"factory numbers: index.html says {tags[0][0]} PRs, {tags[0][1]} releases; "
+                f"factory.html section 8 says {prs[0]} PRs, {rel[0]} releases"]
+    return []
+
+
 def main():
     site = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "site").resolve()
     problems = []
@@ -192,6 +210,11 @@ def main():
                 tp = pages.get(target)
                 if tp is not None and unquote(u.fragment) not in tp.ids and u.fragment != "top":
                     problems.append(f"{rel}: line {line}: '{ref}' has no id '{u.fragment}'")
+
+    index, factory = site / "index.html", site / "factory.html"
+    if index.exists() and factory.exists():
+        problems += factory_number_problems(index.read_text(encoding="utf-8"),
+                                            factory.read_text(encoding="utf-8"))
 
     sitemap = site / "sitemap.xml"
     if sitemap.exists():

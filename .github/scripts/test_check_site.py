@@ -176,5 +176,46 @@ class ResumeAccentTest(unittest.TestCase):
                 self.assertEqual(check_site.accent_problems(page.read_text(encoding="utf-8")), [])
 
 
+class FactoryNumbersTest(unittest.TestCase):
+    INDEX = '<span class="m">Ships · 111 PRs, 14 releases</span>'
+    FACTORY = ('<tr><th scope="row">Releases to November 29, 2026</th><td>{r}: x</td></tr>'
+               '<tr><th scope="row">Pull requests merged to November 29, 2026</th><td>{p}: y</td></tr>')
+
+    def test_equal_numbers_pass(self):
+        self.assertEqual(check_site.factory_number_problems(self.INDEX, self.FACTORY.format(p=111, r=14)), [])
+
+    def test_unequal_numbers_fail(self):
+        for p, r in ((112, 14), (111, 15)):
+            with self.subTest(prs=p, releases=r):
+                self.assertEqual(len(check_site.factory_number_problems(self.INDEX, self.FACTORY.format(p=p, r=r))), 1)
+
+    def test_missing_figures_fail(self):
+        self.assertEqual(len(check_site.factory_number_problems("<p>no tag</p>", self.FACTORY.format(p=111, r=14))), 1)
+
+    def test_commented_out_tag_does_not_count(self):
+        index = '<!-- <span>Ships · 112 PRs, 14 releases</span> -->' + self.INDEX
+        self.assertEqual(check_site.factory_number_problems(index, self.FACTORY.format(p=111, r=14)), [])
+        index = '<!-- <span>Ships · 111 PRs, 14 releases</span> --><span>Ships · 112 PRs, 14 releases</span>'
+        self.assertEqual(len(check_site.factory_number_problems(index, self.FACTORY.format(p=111, r=14))), 1)
+
+    def test_commented_out_section_8_row_does_not_count(self):
+        factory = '<!-- ' + self.FACTORY.format(p=111, r=14) + ' -->' + self.FACTORY.format(p=112, r=14)
+        self.assertEqual(len(check_site.factory_number_problems(self.INDEX, factory)), 1)
+        self.assertEqual(len(check_site.factory_number_problems(
+            self.INDEX, '<!-- ' + self.FACTORY.format(p=111, r=14) + ' -->')), 1)
+
+    def test_duplicated_tag_or_row_fails(self):
+        self.assertEqual(len(check_site.factory_number_problems(
+            self.INDEX + self.INDEX, self.FACTORY.format(p=111, r=14))), 1)
+        self.assertEqual(len(check_site.factory_number_problems(
+            self.INDEX, self.FACTORY.format(p=111, r=14) * 2)), 1)
+
+    def test_real_site_agrees(self):
+        site = pathlib.Path(__file__).resolve().parents[2] / "site"
+        self.assertEqual(check_site.factory_number_problems(
+            (site / "index.html").read_text(encoding="utf-8"),
+            (site / "factory.html").read_text(encoding="utf-8")), [])
+
+
 if __name__ == "__main__":
     unittest.main()
