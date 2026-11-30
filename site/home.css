@@ -35,9 +35,11 @@ ul{list-style:none}
 .p{padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .p.red{border-left:3px solid var(--accent)}
 .p.blue{border-left:3px solid var(--blue)}
+.p.green{border-left:3px solid #15803d}
 .p .m{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .p.red .m{color:var(--accent)}
 .p.blue .m{color:var(--blue)}
+.p.green .m{color:#15803d}
 .p h3{margin-top:4px;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.2}
 .p p{color:#4a463f;font-size:17px}
 .p .l{margin-top:6px;font-size:14px;color:var(--muted)}
