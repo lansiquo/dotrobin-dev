@@ -150,8 +150,8 @@ def factory_number_problems(index_text, factory_text):
     index_text = re.sub(r"<!--.*?-->", "", index_text, flags=re.S)
     factory_text = re.sub(r"<!--.*?-->", "", factory_text, flags=re.S)
     tags = re.findall(r"Ships · (\d+) PRs, (\d+) releases", index_text)
-    prs = re.findall(r"Pull requests merged to November 29, 2026</th><td>(\d+)", factory_text)
-    rel = re.findall(r"Releases to November 29, 2026</th><td>(\d+)", factory_text)
+    prs = re.findall(r"Pull requests merged to December 1, 2026</th><td>(\d+)", factory_text)
+    rel = re.findall(r"Releases to December 1, 2026</th><td>(\d+)", factory_text)
     if not (len(tags) == len(prs) == len(rel) == 1):
         return ["factory numbers: need exactly one index.html tag and one each of the factory.html section 8 totals"]
     if tags[0] != (prs[0], rel[0]):
