@@ -1,9 +1,9 @@
-/* Every page but the homepage: one centred 720px reading column on the homepage's warm paper. Headings in Instrument Serif, body in Inter, code in JetBrains Mono. home.css styles the homepage. */
-@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:Inter;src:url(fonts/inter-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:Inter;src:url(fonts/inter-medium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+/* Every page but the homepage (home.css): a 720px reading column on warm paper; Instrument Serif, Inter, JetBrains Mono. */
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-regular.woff2) format("woff2");font-display:optional}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-display:optional}
+@font-face{font-family:Inter;src:url(fonts/inter-regular.woff2) format("woff2");font-display:optional}
+@font-face{font-family:Inter;src:url(fonts/inter-medium.woff2) format("woff2");font-weight:500;font-display:optional}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-regular.woff2) format("woff2");font-display:optional}
 :root{color-scheme:light;--bg:#faf8f4;--fg:#1d1b18;--text:#3d3933;--muted:#756e64;--line:#e8e3da;--edge:#958d80;--code:#f5f2ec;--card:#ffffff;--accent:#c2410c;--blue:#1d4ed8;--ok:#15803d;--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:Inter,Arial,Helvetica,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;--font:var(--sans)}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
@@ -17,13 +17,15 @@ img{max-width:100%;height:auto}
 .skip:focus{top:8px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Header: name, then four quiet links. */
-.top{max-width:720px;margin:0 auto;padding:36px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;font-size:15px;color:var(--muted)}
-.home{display:flex;align-items:center;color:var(--fg)}
-.home:is(:hover,:focus-visible){color:var(--blue)}
-.site-nav{display:flex;flex-wrap:wrap;gap:0 24px}
+/* Header with Resume button, as in home.css. */
+.bar{max-width:1240px;margin:auto;padding:20px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--fg)}
+.brand:is(:hover,:focus-visible){color:var(--blue)}
+.site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
 .site-nav a{display:inline-flex;align-items:center;min-height:44px}
 .site-nav a:is(:hover,:focus-visible,[aria-current]){color:var(--blue)}
+.site-nav .btn{min-height:40px;padding:0 16px;border-radius:8px;background:var(--blue);color:#fff}
+.site-nav .btn:is(:hover,:focus-visible){background:#1e40af;color:#fff}
 
 /* The reading column. */
 .content{max-width:720px;margin:0 auto;padding:56px 24px 0}
@@ -33,13 +35,13 @@ img{max-width:100%;height:auto}
 .content li::marker{color:var(--muted)}
 .content .sca-workflow,.content .stats,.content .factory-tiles{padding:0}
 .content strong{color:var(--fg);font-weight:500}
-/* padding-block makes every inline link at least 24px tall without moving the text around it. */
+/* padding-block: inline links at least 24px tall, text unmoved. */
 .content p a,.content li a,.content dd a,.content td a,.content figcaption a{padding-block:4px;color:var(--fg);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:3px}
 .content :is(p,li,dd,td,figcaption) a:is(:hover,:focus-visible){color:var(--blue);text-decoration-color:var(--blue)}
 .content a:is(:hover,:focus-visible)>code,.project-link:is(:hover,:focus-visible) .resource-title code{color:var(--blue)}
 .content [id]{scroll-margin-top:24px}
 
-/* Title block: kicker, title, accent dek, links row, key numbers. */
+/* Title block: kicker, title, dek, links, key numbers. */
 .kick{text-align:center;font-size:13px;letter-spacing:.18em;color:var(--muted)}
 .content .kick{margin:0;color:var(--muted)}
 main.content>p:last-child{text-align:center}
@@ -65,7 +67,7 @@ main.content>p:last-child{text-align:center}
 .content .notice{border-left:1px solid var(--accent);padding:2px 0 2px 18px;margin:24px 0}
 .content .project-stack{color:var(--muted)}
 
-/* "On this page": a list under the title; beside the column on wide screens (reading.js opens it from 1201px). */
+/* "On this page": under the title; beside the column from 1201px (reading.js). */
 .reading-layout{position:relative;margin-top:32px}
 .contents-menu summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer}
 .contents-menu summary::-webkit-details-marker{display:none}
@@ -82,7 +84,7 @@ main.content>p:last-child{text-align:center}
 .reading-body>h2:first-child{margin-top:40px}
 .content h3{font:400 clamp(22px,6vw,26px)/1.25 var(--serif);margin:36px 0 8px;color:var(--fg)}
 
-/* Numbered steps: italic accent numeral, title, status, then the output. */
+/* Numbered steps: numeral, title, status, output. */
 .sca-workflow{list-style:none;margin:24px 0 32px;padding:0}
 .content .sca-workflow-step{position:relative;margin:40px 0 0;padding-left:60px}
 .sca-step-number{position:absolute;left:0;top:2px;font:italic 30px/1.2 var(--serif);color:var(--accent)}
@@ -94,13 +96,13 @@ main.content>p:last-child{text-align:center}
 .sca-output-title small{font-size:14px}
 .content .sca-output-context,.content .evidence-note{font-size:17px;color:var(--muted)}
 
-/* Code: warm rounded blocks that scroll sideways inside the column; flagged items in the accent. */
+/* Code: warm blocks that scroll sideways; flagged items in the accent. */
 pre{max-width:100%;margin:18px 0;padding:18px 20px;background:var(--code);border:1px solid var(--line);border-radius:10px;color:#2f2c27;font:14px/1.65 var(--mono);white-space:pre;overflow:auto;overscroll-behavior-x:contain;tab-size:2}
 pre,code{font-variant-ligatures:none}
 pre code{font:inherit;color:inherit;background:none;padding:0;border:0;white-space:inherit}
 pre .flag{color:var(--accent)}
 :not(pre)>code{padding:1px 6px;border-radius:4px;background:var(--code);color:var(--fg);font:14px var(--mono);overflow-wrap:anywhere;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-/* Long output: the first 10 lines, then a native <details> that shows the rest in the same block. */
+/* Long output: 10 lines, then <details> shows the rest. */
 .term{margin:18px 0;background:var(--code);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .term pre{margin:0;border:0;border-radius:0;background:none}
 .term pre:focus-visible{outline-offset:-3px}
@@ -115,7 +117,7 @@ pre .flag{color:var(--accent)}
 .more summary:focus-visible{outline-offset:-3px}
 .more[open] .more-open,.more:not([open]) .more-close{display:none}
 
-/* Tables: hairlines only; wide ones scroll inside their own box. */
+/* Tables: hairlines; wide ones scroll in their box. */
 .table-scroll,.sca-table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;margin:24px 0}
 .sca-results{width:100%;border-collapse:collapse;font-size:17px;line-height:1.55;margin:24px 0}
 .table-scroll .sca-results,.sca-table-scroll .sca-results{min-width:520px;margin:0}
@@ -134,7 +136,7 @@ pre .flag{color:var(--accent)}
 .verification-grid dt{font:400 24px/1.2 var(--serif);color:var(--fg)}
 .verification-grid dd{margin:6px 0 0;font-size:17px;color:var(--text)}
 
-/* Screenshots (lab writeups and project pages). Writeup panels live in writeups.css. */
+/* Screenshots. Writeup panels: writeups.css. */
 figure{margin:28px 0}
 figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .evidence img{display:block;width:auto;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
@@ -143,7 +145,7 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .evidence-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border-radius:8px}
 @media(max-width:600px){.evidence-scroll img{max-width:none}}
 
-/* Software factory: four numbers on hairlines, the release pulse (red on paper; these rules recolour what pulse.js draws) and the diagram. */
+/* Software factory: number tiles, the release pulse (recolours what pulse.js draws), the diagram. */
 .factory-glance{margin:40px 0}
 .content .glance-kind{margin:0 0 12px;font:13px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--muted)}
 .factory-tiles{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
@@ -185,7 +187,7 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .pulse-tip b{font-weight:500;overflow-wrap:anywhere}
 @media(max-width:650px){.pulse-stage{height:116px}}
 
-/* Footer: back home and the next page, the contact links, then the name line. */
+/* Footer: home and next page, contact links, name line. */
 .end{max-width:720px;margin:80px auto 0;padding:0 24px 64px}
 .next{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-top:28px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 .next .back{color:var(--fg)}
@@ -223,7 +225,8 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .contact-copied{display:block;margin-top:8px;font-size:14px;color:var(--ok)}
 
 @media(max-width:600px){
-.top{padding:24px 20px}
+.bar{padding:12px 20px 8px}
+.site-nav{gap:0 18px}
 .content{padding:40px 20px 0}
 .end{padding:0 20px 48px}
 .content .sca-workflow-step{padding-left:40px}

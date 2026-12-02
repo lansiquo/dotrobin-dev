@@ -1,18 +1,20 @@
 /* Lab writeups: overview facts, result, a red attack-path panel and a blue remediation panel. Loaded after site.css on the five writeups only. */
-:root{--red-tint:#fdf4ef;--red-dot:#ffffff;--blue-edge:#1d4ed8;--blue-tint:#f2f5fd;--blue-line:#d5dff7}
+:root{--red-tint:#fdf4ef;--red-dot:#ffffff;--red-line:#efc7b0;--blue-edge:#1d4ed8;--blue-tint:#f2f5fd;--blue-line:#d5dff7}
 .content .environment{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:24px 0;padding:0}
 .content .environment li{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:17px;overflow-wrap:anywhere}
 .content .result{display:inline-block;margin:0 0 12px;padding:4px 12px;border:1px solid var(--edge);border-radius:6px;font:14px/1.6 var(--mono);color:var(--accent)}
 mark.attack-key{background:none;color:var(--fg);border-bottom:1px solid var(--accent);padding:0;font:inherit}
 
-/* Attack path: a narrow red panel, numbered circles joined by down arrows. */
-.vertical-path{max-width:420px;margin:28px auto;padding:24px 20px;border:1px solid var(--accent);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--red-tint)}
-.vertical-path ol{list-style:none;counter-reset:attack-step;margin:0;padding:0}
-.content .vertical-path li{position:relative;counter-increment:attack-step;margin:0;padding:38px 0 0;text-align:center;line-height:1.5;color:var(--text);font-size:17px}
-.content .vertical-path li:first-child{padding-top:0}
-.vertical-path li::before{content:counter(attack-step,decimal-leading-zero);display:grid;place-items:center;width:30px;height:30px;margin:0 auto;border:1px solid var(--accent);border-radius:50%;background:var(--red-dot);color:var(--accent);font:12px/1 var(--mono)}
-.vertical-path li:not(:first-child)::after{content:"\2193";position:absolute;top:10px;left:0;right:0;text-align:center;color:var(--accent);font:15px/1 var(--mono);pointer-events:none}
-.vertical-path li>span{display:block;padding-top:8px;min-width:0;overflow-wrap:anywhere}
+/* Attack path: a red panel. A numbered list on narrow screens; numbered step cards in reading order from 900px. */
+.attack-path{margin:24px 0;padding:20px;border:1px solid var(--accent);border-left-width:3px;border-radius:0 8px 8px 0;background:var(--red-tint)}
+.attack-path ol{list-style:none;counter-reset:attack-step;margin:0;padding:0;display:grid;gap:10px}
+.content .attack-path li{counter-increment:attack-step;display:flex;gap:12px;align-items:baseline;margin:0;color:var(--fg);font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.attack-path li::before{content:counter(attack-step,decimal-leading-zero);flex:none;min-width:2ch;font:13px/1 var(--mono);color:var(--accent)}
+.attack-path li>span{min-width:0}
+@media(min-width:900px){
+.attack-path ol{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.content .attack-path li{flex-direction:column;gap:6px;padding:10px 14px;border:1px solid var(--red-line);border-radius:6px;background:var(--red-dot)}
+}
 
 /* Remediation: a blue panel, each finding beside its fix (stacked on narrow screens). */
 .defense-panel{margin:28px 0;padding:4px 24px;border:1px solid var(--blue-edge);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;background:var(--blue-tint)}
@@ -29,6 +31,6 @@ mark.attack-key{background:none;color:var(--fg);border-bottom:1px solid var(--ac
 }
 @media(max-width:600px){
 .content .environment{grid-template-columns:minmax(0,1fr)}
-.vertical-path{padding:20px 14px}
+.attack-path{padding:18px 14px}
 }
-@media print{.vertical-path,.defense-panel{background:none}.finding-pair{break-inside:avoid}}
+@media print{.attack-path,.defense-panel{background:none}.finding-pair{break-inside:avoid}}
