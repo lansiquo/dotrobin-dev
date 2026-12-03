@@ -130,9 +130,9 @@ Evidence: /home/runner/work/sca-triage/sca-triage/evidence</code></pre></details
 <div class="sca-step-heading"><span class="sca-step-number" aria-hidden="true">03</span><h3>Rescan the fixed copy</h3><span class="sca-step-status sca-step-status--fail">P1: 12 → 2</span></div>
 <p>The rescan finds 170 vulnerable packages and two P1: <code>swig</code>, which has no fixed release, and <code>qs</code>, which needs the manual upgrade. The other 168 are P2 and P3, which this P1-only run leaves alone: 130 are in development-only packages, 61 are bundled inside other packages and 10 have no fixed release (the groups overlap).</p>
 <section class="sca-output-card" aria-label="Rescan output">
-<p class="sca-output-title"><strong>Rescan of the fixed copy</strong><small>1,511 packages · 170 vulnerable · 2 P1</small></p>
+<p class="sca-output-title"><strong>Rescan of the fixed copy</strong><small>170 vulnerable · 2 P1 · excerpt of the output</small></p>
 <div class="term"><pre class="sca-output-preview" tabindex="0" role="region" aria-label="Rescan output"><code>$ npx sca-triage scan NodeGoat-fixed
-owasp-nodejs-goat: 1511 packages scanned, 170 vulnerable (P1: 2, P2: 122, P3: 46)
+…
 
 <span class="flag">[P1]</span> qs@6.5.2  HIGH, 3 advisories
      reachability: pulled in by an imported dependency (via express (app/routes/tutorial.js:1))
