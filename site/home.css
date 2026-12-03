@@ -26,11 +26,12 @@ ul{list-style:none}
 .spread{max-width:1240px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:minmax(0,1fr)}
 .ident{padding-top:48px}
 .name{font-family:var(--serif);font-weight:400;font-size:clamp(48px,13vw,78px);letter-spacing:-.012em;line-height:1}
-.role{color:var(--muted);font-size:15px;line-height:1.55}
+.role{color:var(--muted);font-size:15px;line-height:1.55;text-wrap:balance}
+.nw{white-space:nowrap}
 .name+.role{margin-top:16px}
 .name+.role::before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:var(--blue);vertical-align:2px}
-.tag{margin-top:20px;font-family:var(--serif);font-style:italic;font-size:clamp(25px,6.6vw,32px);line-height:1.2;color:var(--blue)}
-.intro{margin-top:22px;font-size:18px;line-height:1.65;color:#2f2c27}
+.tag{margin-top:20px;font-family:var(--serif);font-style:italic;font-size:clamp(25px,6.6vw,32px);line-height:1.2;color:var(--blue);text-wrap:balance}
+.intro{margin-top:22px;font-size:18px;line-height:1.65;color:#2f2c27;text-wrap:pretty}
 .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;font-size:15px}
 .cta.ghost{background:none;border:1px solid #958d80;color:var(--fg)}
@@ -45,20 +46,20 @@ ul{list-style:none}
 .p.red{--c:var(--red)}.p.blue{--c:var(--blue)}.p.green{--c:var(--green)}
 .p .m{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
 .p h3{margin-top:4px;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.2}
-.p p{margin-top:4px;color:#4a463f}
+.p p{margin-top:4px;color:#4a463f;text-wrap:pretty}
 .p .l{margin-top:8px;font-size:14px;color:var(--muted)}
 .p .l a{display:inline-block;padding-block:6px;border-bottom:1px solid transparent}
 .p .l a:is(:hover,:focus-visible){border-bottom-color:var(--blue)}
 
 /* Attack-path writeups: label and line, then one row each, name left, the attack chain right; stacked on phones. */
-.lede{color:var(--muted);font-size:15px}
+.lede{color:var(--muted);font-size:15px;text-wrap:pretty}
 .lede span{margin-right:8px;font-size:13px;text-transform:uppercase;color:var(--fg)}
 .wr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;padding:10px 0;border-bottom:1px solid var(--line)}
 .wr h3{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.5}
 .wr h3 a{display:inline-block;min-height:24px}
 .wr span{color:var(--muted);font-size:15px}
 
-.human{margin-top:56px;font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.4;color:#4a463f}
+.human{margin-top:56px;font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.4;color:#4a463f;text-wrap:pretty}
 .links{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
 .links a{display:inline-flex;align-items:center;min-height:32px;border-bottom:1px solid var(--muted)}
 .links a:is(:hover,:focus-visible){border-bottom-color:var(--blue)}
@@ -72,7 +73,9 @@ ul{list-style:none}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .p.green{grid-column:1/-1}
 }
-@media(max-width:600px){.bar,.spread,.foot{padding-left:20px;padding-right:20px}.bar{padding-top:12px;padding-bottom:8px}.site-nav{gap:0 18px}.p{padding:18px}.wr{flex-direction:column;align-items:flex-start}}
+@media(max-width:600px){.bar,.spread,.foot{padding-left:20px;padding-right:20px}.bar{padding-top:12px;padding-bottom:8px}.site-nav{gap:0 18px}.p{padding:18px}.wr{flex-direction:column;align-items:flex-start}.human br{display:none}}
+/* Print: no navigation or buttons; the contact links show where they go. */
+@media print{.skip,.site-nav,.act{display:none}.p,.wr{break-inside:avoid}.links a::after{content:attr(href);margin-left:6px}}
 
 /* Motion: cards rise 2px with a soft shadow on hover or focus; off when the reader asks for less motion. */
 @media(prefers-reduced-motion:no-preference){
