@@ -9,7 +9,6 @@
 
   const email = 'lansiquo@gmail.com';
   const linkedin = footer.querySelector('a[href*="linkedin.com"]');
-  const resume = footer.querySelector('a[href$=".pdf"]');
   const subject = 'Application security role: ';
 
   const el = (tag, attrs = {}, ...children) => {
@@ -29,15 +28,13 @@
   ];
   if (linkedin) rows.push(el('a', { class: 'contact-action', href: linkedin.href, target: '_blank', rel: 'noopener' },
     'Message me on LinkedIn', el('span', { 'aria-hidden': 'true' }, '↗')));
-  if (resume) rows.push(el('a', { class: 'contact-action', href: resume.href, target: '_blank', rel: 'noopener' },
-    'Download my resume (PDF)', el('span', { 'aria-hidden': 'true' }, '↓')));
 
   const close = el('button', { type: 'button', class: 'contact-close', 'aria-label': 'Close' }, '×');
   const dialog = el('dialog', { class: 'contact-dialog', 'aria-labelledby': 'contact-title' },
     el('div', { class: 'contact-head' },
       el('h2', { id: 'contact-title' }, 'Get in touch'), close),
     el('p', { class: 'contact-open' }, el('span', { class: 'contact-dot', 'aria-hidden': 'true' }),
-      'Open to application security and product security roles, Toronto.'),
+      'Open to senior application security and product security roles · Toronto or remote'),
     el('p', { class: 'contact-why' },
       'Hiring, or want a walkthrough of sast-triage, sca-triage or one of the lab writeups? Email is the fastest way to reach me.'),
     ...rows, status);
