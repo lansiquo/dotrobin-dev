@@ -93,8 +93,9 @@
   // top is the highest a spike may reach: just under the count label, which can take two lines on a narrow screen.
   function layout(w, h, now, releases, top) {
     const end = Math.max(PAD, w - PAD), base = h - 50;
-    // Half-width of one beat, and the closest two beats may sit (1.5 half-widths).
-    const reach = Math.max(4, Math.min(9, end / 60)), gap = reach * 1.5;
+    // Half-width of one beat, and the closest two beats may sit: 25px, so each tap area below is at least 24px wide after rounding (WCAG 2.5.8),
+    // unless the first beat sits within 12px of the stage's left edge.
+    const reach = Math.max(4, Math.min(9, end / 60)), gap = 25;
     const amp = r => (base - top - TAG) * HEIGHT[r.type];
     const all = releases.map(r => ({ ...r, x: end - (now - r.time) / WINDOW * end }));
     const beats = merge(all, gap).map(g => ({ ...g, amp: amp(g) }));
