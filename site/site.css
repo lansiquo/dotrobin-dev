@@ -145,7 +145,7 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .evidence-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border-radius:8px}
 @media(max-width:600px){.evidence-scroll img{max-width:none}}
 
-/* Software factory: number tiles, the release pulse (recolours what pulse.js draws), the diagram. */
+/* Software factory: the four control tiles. */
 .factory-glance{margin:40px 0}
 .content .glance-kind{margin:0 0 12px;font:13px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--muted)}
 .factory-tiles{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
@@ -155,37 +155,6 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .factory-tiles li:first-child strong{color:var(--accent)}
 .content .factory-tiles p{margin:8px 0;font-size:17px}
 .content .factory-tiles a{margin-top:auto;font-size:14px;color:var(--muted);padding-block:4px 0}
-.factory-diagram{max-width:440px;margin:28px auto}
-.factory-diagram svg{display:block;width:100%;height:auto}
-.pulse{min-width:0;width:100%;margin:32px 0 0}
-.pulse-caption{margin:0 0 12px;font-size:14px;color:var(--muted)}
-.pulse-stage{position:relative;height:132px}
-.pulse-fallback,.pulse-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.pulse-fallback path{stroke:var(--accent)}
-.pulse[data-ready] .pulse-fallback{display:none}
-.pulse-line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:pulse-draw 2s cubic-bezier(.45,0,.2,1) forwards}
-.pulse-still .pulse-line{animation:none;stroke-dashoffset:0}
-@keyframes pulse-draw{to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.pulse-line{animation:none;stroke-dashoffset:0}}
-.pulse-grid{stroke:var(--muted);stroke-opacity:.16}
-.pulse-day{fill:var(--muted);font:13px var(--mono)}
-.pulse-dot{fill:var(--accent)}
-.pulse-ring{fill:none;stroke:var(--accent);stroke-opacity:.35}
-.pulse .pulse-count,.pulse .pulse-latest{position:absolute;margin:0;font:13px/1.3 var(--mono)}
-.pulse .pulse-latest{font-size:14px}
-.pulse .pulse-count{top:2px;left:0;color:var(--muted)}
-.pulse-count span{white-space:nowrap}
-.pulse .pulse-latest{top:calc(var(--pulse-base,82px) + 18px);right:0;display:flex;justify-content:center;min-width:112px;max-width:100%;color:var(--accent);white-space:nowrap}
-.pulse-latest span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.pulse-latest span+span{flex-shrink:0;white-space:pre}
-.pulse-beats{position:absolute;inset:0;touch-action:pan-y pinch-zoom}
-.pulse-beat{position:absolute;top:0;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}
-.pulse-beat:focus-visible{outline:2px solid var(--blue);outline-offset:-1px}
-.pulse-tip{position:absolute;z-index:2;width:max-content;max-width:100%;padding:7px 10px;border:1px solid var(--edge);border-radius:8px;background:var(--code);color:var(--fg);font:14px/1.45 var(--sans);pointer-events:none;transform:translateX(-50%)}
-.pulse-tip[hidden]{display:none}
-.pulse-tip span{white-space:nowrap;color:var(--muted)}
-.pulse-tip b{font-weight:500;overflow-wrap:anywhere}
-@media(max-width:650px){.pulse-stage{height:116px}}
 
 /* Footer: home and next page, contact links, name line. */
 .end{max-width:720px;margin:80px auto 0;padding:0 24px 64px}
@@ -238,3 +207,10 @@ pre{padding:14px 16px}
 .more summary{padding:0 16px}
 }
 @media print{.reading-toc{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+
+/* Lab writeups page (labs.html): one row per writeup, name and platform, then its summary. */
+.content .lab-list{list-style:none;padding:0;margin-top:8px}
+.content .lab-list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.content .lab-list h2.lab{margin:0;font-size:26px}
+.content .lab-list h2.lab small{margin-left:8px;font-family:var(--sans);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.content .lab-list p{margin-top:4px}
