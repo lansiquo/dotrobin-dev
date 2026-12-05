@@ -24,7 +24,7 @@ img{max-width:100%;height:auto}
 .site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
 .site-nav a{display:inline-flex;align-items:center;min-height:44px}
 .site-nav a:is(:hover,:focus-visible,[aria-current]){color:var(--blue)}
-.site-nav .btn{min-height:40px;padding:0 16px;border-radius:8px;background:var(--blue);color:#fff}
+.site-nav .btn{min-height:44px;padding:0 16px;border-radius:8px;background:var(--blue);color:#fff}
 .site-nav .btn:is(:hover,:focus-visible){background:#1e40af;color:#fff}
 
 /* The reading column. */
@@ -38,6 +38,8 @@ img{max-width:100%;height:auto}
 /* padding-block: inline links at least 24px tall, text unmoved. */
 .content p a,.content li a,.content dd a,.content td a,.content figcaption a{padding-block:4px;color:var(--fg);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:3px}
 .content :is(p,li,dd,td,figcaption) a:is(:hover,:focus-visible){color:var(--blue);text-decoration-color:var(--blue)}
+/* In-page back links to Work and Writeups: 44px tap height from padding alone, so no line moves. */
+.reading-body a:is([href="work.html"],[href="writeups.html"]){padding-block:13px}
 .content a:is(:hover,:focus-visible)>code,.project-link:is(:hover,:focus-visible) .resource-title code{color:var(--blue)}
 .content [id]{scroll-margin-top:24px}
 
@@ -145,7 +147,7 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .evidence-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border-radius:8px}
 @media(max-width:600px){.evidence-scroll img{max-width:none}}
 
-/* Software factory: number tiles, the release pulse (recolours what pulse.js draws), the diagram. */
+/* Software factory: the four control tiles. */
 .factory-glance{margin:40px 0}
 .content .glance-kind{margin:0 0 12px;font:13px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--muted)}
 .factory-tiles{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
@@ -155,43 +157,13 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .factory-tiles li:first-child strong{color:var(--accent)}
 .content .factory-tiles p{margin:8px 0;font-size:17px}
 .content .factory-tiles a{margin-top:auto;font-size:14px;color:var(--muted);padding-block:4px 0}
-.factory-diagram{max-width:440px;margin:28px auto}
-.factory-diagram svg{display:block;width:100%;height:auto}
-.pulse{min-width:0;width:100%;margin:32px 0 0}
-.pulse-caption{margin:0 0 12px;font-size:14px;color:var(--muted)}
-.pulse-stage{position:relative;height:132px}
-.pulse-fallback,.pulse-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.pulse-fallback path{stroke:var(--accent)}
-.pulse[data-ready] .pulse-fallback{display:none}
-.pulse-line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:pulse-draw 2s cubic-bezier(.45,0,.2,1) forwards}
-.pulse-still .pulse-line{animation:none;stroke-dashoffset:0}
-@keyframes pulse-draw{to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.pulse-line{animation:none;stroke-dashoffset:0}}
-.pulse-grid{stroke:var(--muted);stroke-opacity:.16}
-.pulse-day{fill:var(--muted);font:13px var(--mono)}
-.pulse-dot{fill:var(--accent)}
-.pulse-ring{fill:none;stroke:var(--accent);stroke-opacity:.35}
-.pulse .pulse-count,.pulse .pulse-latest{position:absolute;margin:0;font:13px/1.3 var(--mono)}
-.pulse .pulse-latest{font-size:14px}
-.pulse .pulse-count{top:2px;left:0;color:var(--muted)}
-.pulse-count span{white-space:nowrap}
-.pulse .pulse-latest{top:calc(var(--pulse-base,82px) + 18px);right:0;display:flex;justify-content:center;min-width:112px;max-width:100%;color:var(--accent);white-space:nowrap}
-.pulse-latest span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.pulse-latest span+span{flex-shrink:0;white-space:pre}
-.pulse-beats{position:absolute;inset:0;touch-action:pan-y pinch-zoom}
-.pulse-beat{position:absolute;top:0;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}
-.pulse-beat:focus-visible{outline:2px solid var(--blue);outline-offset:-1px}
-.pulse-tip{position:absolute;z-index:2;width:max-content;max-width:100%;padding:7px 10px;border:1px solid var(--edge);border-radius:8px;background:var(--code);color:var(--fg);font:14px/1.45 var(--sans);pointer-events:none;transform:translateX(-50%)}
-.pulse-tip[hidden]{display:none}
-.pulse-tip span{white-space:nowrap;color:var(--muted)}
-.pulse-tip b{font-weight:500;overflow-wrap:anywhere}
-@media(max-width:650px){.pulse-stage{height:116px}}
 
 /* Footer: home and next page, contact links, name line. */
 .end{max-width:720px;margin:80px auto 0;padding:0 24px 64px}
 .next{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-top:28px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.next a{display:inline-flex;align-items:center;gap:.3em;min-height:44px}
 .next .back{color:var(--fg)}
-.next .fwd{text-align:right}
+.next .fwd{flex-direction:column;align-items:flex-end;justify-content:center;gap:0;text-align:right}
 .fwd>span{display:block}
 .fwd b{display:block;font:400 24px/1.3 var(--serif);color:var(--fg);text-wrap:balance}
 .next a:is(:hover,:focus-visible) b,.next .back:is(:hover,:focus-visible){color:var(--blue)}
@@ -238,3 +210,27 @@ pre{padding:14px 16px}
 .more summary{padding:0 16px}
 }
 @media print{.reading-toc{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+
+/* Writeups page (writeups.html): one row per writeup, name and platform, then its summary. */
+.content .lab-list{list-style:none;padding:0;margin-top:8px}
+.content .lab-list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.content .lab-list h2.lab{margin:0;font-size:26px}
+.content .lab-list h2.lab small{margin-left:8px;font-family:var(--sans);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.content .lab-list p{margin-top:4px}
+
+/* Work page (work.html): the tool cards, white and edged in their colour, two across from 1024px with the factory spanning both; then the disclosure box. */
+.work .cards{display:grid;gap:14px;margin-top:8px}
+.work .p{padding:20px 24px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;background:var(--card)}
+.work .p.red{--c:var(--accent)}.work .p.blue{--c:var(--blue)}.work .p.green{--c:var(--ok)}
+.work .p .m{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.content.work h3{margin:4px 0 0;font-size:30px;line-height:1.2}
+.content.work .p p,.content.work .disc p{margin:4px 0 0}
+.content.work .l{margin-top:8px;font-size:14px;color:var(--muted)}
+.content.work .l a{display:inline-block;padding-block:6px;text-decoration:none;border-bottom:1px solid var(--muted)}
+.content.work .l a:is(:hover,:focus-visible){border-bottom-color:var(--blue)}
+.work .disc{margin-top:22px;padding:18px 24px;border:1px solid var(--line);border-radius:12px}
+.content.work .disc h3{font-size:24px;line-height:1.25}
+@media(min-width:1024px){.work .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.work .p.green{grid-column:1/-1}}
+@media(max-width:600px){.work .p{padding:18px}}
+@media print{.work .p,.work .disc{break-inside:avoid}}
+@media(prefers-reduced-motion:no-preference){.work .p{transition:transform .2s ease,box-shadow .2s ease}.work .p:has(a:hover),.work .p:focus-within{transform:translateY(-2px);box-shadow:0 8px 24px -12px rgba(29,27,24,.25)}}
