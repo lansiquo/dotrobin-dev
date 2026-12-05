@@ -38,6 +38,8 @@ img{max-width:100%;height:auto}
 /* padding-block: inline links at least 24px tall, text unmoved. */
 .content p a,.content li a,.content dd a,.content td a,.content figcaption a{padding-block:4px;color:var(--fg);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:3px}
 .content :is(p,li,dd,td,figcaption) a:is(:hover,:focus-visible){color:var(--blue);text-decoration-color:var(--blue)}
+/* In-page back links to Work and Writeups: 44px tap height from padding alone, so no line moves. */
+.reading-body a:is([href="work.html"],[href="writeups.html"]){padding-block:13px}
 .content a:is(:hover,:focus-visible)>code,.project-link:is(:hover,:focus-visible) .resource-title code{color:var(--blue)}
 .content [id]{scroll-margin-top:24px}
 
