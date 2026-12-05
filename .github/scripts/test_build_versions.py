@@ -582,7 +582,7 @@ class CommittedSiteTest(Case):
         self.assert_filled(result, expected, 3)
         for name in ("sast-triage.html", "sca-triage.html"):
             notes = re.findall(rb'<p class="evidence-note">.*?</p>', committed[name], re.S)
-            self.assertTrue(notes and all(b"Checked on" in note for note in notes), name)
+            self.assertTrue(notes and all(re.search(rb"v\d+\.\d+", note) for note in notes), name)
             self.assertEqual(notes, re.findall(rb'<p class="evidence-note">.*?</p>', result.pages[name], re.S))
         self.assertEqual({name for name in committed if committed[name] != result.pages[name]},
                          {"sast-triage.html"})
