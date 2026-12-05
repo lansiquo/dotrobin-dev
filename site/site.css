@@ -24,7 +24,7 @@ img{max-width:100%;height:auto}
 .site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
 .site-nav a{display:inline-flex;align-items:center;min-height:44px}
 .site-nav a:is(:hover,:focus-visible,[aria-current]){color:var(--blue)}
-.site-nav .btn{min-height:40px;padding:0 16px;border-radius:8px;background:var(--blue);color:#fff}
+.site-nav .btn{min-height:44px;padding:0 16px;border-radius:8px;background:var(--blue);color:#fff}
 .site-nav .btn:is(:hover,:focus-visible){background:#1e40af;color:#fff}
 
 /* The reading column. */
@@ -159,8 +159,9 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 /* Footer: home and next page, contact links, name line. */
 .end{max-width:720px;margin:80px auto 0;padding:0 24px 64px}
 .next{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-top:28px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.next a{display:inline-flex;align-items:center;gap:.3em;min-height:44px}
 .next .back{color:var(--fg)}
-.next .fwd{text-align:right}
+.next .fwd{flex-direction:column;align-items:flex-end;justify-content:center;gap:0;text-align:right}
 .fwd>span{display:block}
 .fwd b{display:block;font:400 24px/1.3 var(--serif);color:var(--fg);text-wrap:balance}
 .next a:is(:hover,:focus-visible) b,.next .back:is(:hover,:focus-visible){color:var(--blue)}
@@ -208,9 +209,26 @@ pre{padding:14px 16px}
 }
 @media print{.reading-toc{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 
-/* Lab writeups page (labs.html): one row per writeup, name and platform, then its summary. */
+/* Writeups page (writeups.html): one row per writeup, name and platform, then its summary. */
 .content .lab-list{list-style:none;padding:0;margin-top:8px}
 .content .lab-list li{padding:14px 0;border-bottom:1px solid var(--line)}
 .content .lab-list h2.lab{margin:0;font-size:26px}
 .content .lab-list h2.lab small{margin-left:8px;font-family:var(--sans);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .content .lab-list p{margin-top:4px}
+
+/* Work page (work.html): the tool cards, white and edged in their colour, two across from 1024px with the factory spanning both; then the disclosure box. */
+.work .cards{display:grid;gap:14px;margin-top:8px}
+.work .p{padding:20px 24px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;background:var(--card)}
+.work .p.red{--c:var(--accent)}.work .p.blue{--c:var(--blue)}.work .p.green{--c:var(--ok)}
+.work .p .m{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.content.work h3{margin:4px 0 0;font-size:30px;line-height:1.2}
+.content.work .p p,.content.work .disc p{margin:4px 0 0}
+.content.work .l{margin-top:8px;font-size:14px;color:var(--muted)}
+.content.work .l a{display:inline-block;padding-block:6px;text-decoration:none;border-bottom:1px solid var(--muted)}
+.content.work .l a:is(:hover,:focus-visible){border-bottom-color:var(--blue)}
+.work .disc{margin-top:22px;padding:18px 24px;border:1px solid var(--line);border-radius:12px}
+.content.work .disc h3{font-size:24px;line-height:1.25}
+@media(min-width:1024px){.work .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.work .p.green{grid-column:1/-1}}
+@media(max-width:600px){.work .p{padding:18px}}
+@media print{.work .p,.work .disc{break-inside:avoid}}
+@media(prefers-reduced-motion:no-preference){.work .p{transition:transform .2s ease,box-shadow .2s ease}.work .p:has(a:hover),.work .p:focus-within{transform:translateY(-2px);box-shadow:0 8px 24px -12px rgba(29,27,24,.25)}}

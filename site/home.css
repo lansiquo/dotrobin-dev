@@ -1,4 +1,4 @@
-/* Homepage: the journal layout on warm paper as a two-page spread. From 1024px wide and 840px tall the name, pitch and contact stay in view on the left while the pipeline stages and tool cards scroll on the right; one column below, with the two outcome numbers under the intro. No script. */
+/* Homepage: the journal layout on warm paper as a two-page spread. From 1024px wide and 840px tall the name, pitch and contact stay in view on the left while the pipeline stages and the work pointer scroll on the right; one column below, with the two outcome numbers under the intro. No script. */
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:optional}
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:optional}
 @font-face{font-family:Inter;src:url(fonts/inter-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:optional}
@@ -19,7 +19,7 @@ ul{list-style:none}
 .brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--fg)}
 .site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
 .site-nav a{display:inline-flex;align-items:center;min-height:44px}
-.site-nav .btn{min-height:40px;padding:0 16px;border-radius:8px;background:var(--blue);color:#fff}
+.site-nav .btn{min-height:44px;padding:0 16px;border-radius:8px;background:var(--blue);color:#fff}
 .btn:is(:hover,:focus-visible),.cta:is(:hover,:focus-visible){background:#1e40af}
 
 /* Identity: name, role, blue tagline, pitch, outcome numbers (one column only), public proof links, then Email and LinkedIn. */
@@ -38,7 +38,7 @@ ul{list-style:none}
 .outcomes span{display:block;font-family:var(--sans);font-size:13px;line-height:1.6;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
 .proof{margin-top:18px;font-size:15px;color:var(--muted)}
 .proof span{margin-right:6px;font-size:13px;text-transform:uppercase;color:var(--fg)}
-.proof a,.stage .l a,.disc .l a{display:inline-block;padding-block:2px;border-bottom:1px solid var(--muted)}
+.proof a,.stage .l a{display:inline-block;padding-block:2px;border-bottom:1px solid var(--muted)}
 .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;font-size:15px}
 .cta.ghost{background:none;border:1px solid #958d80;color:var(--fg)}
@@ -46,17 +46,6 @@ ul{list-style:none}
 
 .sec{display:flex;align-items:baseline;gap:12px;margin:56px 0 16px;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.2}
 .sec i{font-size:21px;color:var(--blue)}
-
-/* Selected work: white cards edged in their colour; the factory spans both columns from 1024px. */
-.cards{display:grid;gap:14px}
-.p{padding:20px 24px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;background:var(--card)}
-.p.red{--c:var(--red)}.p.blue{--c:var(--blue)}.p.green{--c:var(--green)}
-.p .m{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
-.p h3{margin-top:4px;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.2}
-.p p{margin-top:4px;color:#4a463f;text-wrap:pretty}
-.p .l{margin-top:8px;font-size:14px;color:var(--muted)}
-.p .l a{display:inline-block;padding-block:6px;border-bottom:1px solid transparent}
-.p .l a:is(:hover,:focus-visible){border-bottom-color:var(--blue)}
 
 /* Pipeline: label and line, then six numbered stages, each a control, why and what developers see, at body text size. */
 .lede{color:var(--muted);text-wrap:pretty}
@@ -68,13 +57,17 @@ ul{list-style:none}
 .stage p{margin-top:2px;line-height:1.6;color:#4a463f;text-wrap:pretty}
 .stage p:not(.l){display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 8px}
 .stage b{padding-top:3px;font-weight:400;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--fg)}
-.stage .l,.disc .l{margin-top:6px;color:var(--muted)}
+.stage .l{margin-top:6px;color:var(--muted)}
 code{font-size:.9em}
 
-/* Disclosure: how my own tool's advisories were handled. */
-.disc{margin-top:22px;padding:18px 24px;border:1px solid var(--line);border-radius:12px}
-.disc h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.25}
-.disc .body{margin-top:8px;color:#4a463f;text-wrap:pretty}
+/* Work pointer: each project as one linked row edged in its colour, then a link to the Work page (work.html holds the cards). */
+.pointer{display:grid;gap:8px}
+.pointer a{display:block;min-height:44px;padding:12px 18px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;background:var(--card)}
+.pointer .red{--c:var(--red)}.pointer .blue{--c:var(--blue)}.pointer .green{--c:var(--green)}
+.pointer b{display:block;font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.3;color:var(--fg)}
+.pointer span{display:block;color:#4a463f;text-wrap:pretty}
+.pointer a:is(:hover,:focus-visible) b{color:var(--blue)}
+.more{margin-top:14px}
 
 .human{margin-top:56px;font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.4;color:#4a463f;text-wrap:pretty}
 .more-link{display:inline-block;margin-left:4px;font-family:var(--sans);font-style:normal;font-size:15px;color:var(--fg);border-bottom:1px solid var(--muted)}
@@ -90,18 +83,11 @@ code{font-size:.9em}
 .ident{align-self:start;padding-top:88px}
 .stream{padding-top:88px}
 .stream>section:first-child .sec{margin-top:0}
-.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-.p.green{grid-column:1/-1}
 .outcomes{display:none}
 }
 /* The left page stays in view only when the window is tall enough to show all of it (831px at 1024px wide); shorter windows scroll it with the page. */
 @media(min-width:1024px) and (min-height:840px){.ident{position:sticky;top:0}}
-@media(max-width:600px){.bar,.spread,.foot{padding-left:20px;padding-right:20px}.bar{padding-top:12px;padding-bottom:8px}.site-nav{gap:0 18px}.p{padding:18px}.human br{display:none}.stage{grid-template-columns:26px minmax(0,1fr)}.stage p:not(.l){display:block}.stage b{margin-right:6px}}
+@media(max-width:600px){.bar,.spread,.foot{padding-left:20px;padding-right:20px}.bar{padding-top:12px;padding-bottom:8px}.site-nav{gap:0 18px}.stage{grid-template-columns:26px minmax(0,1fr)}.stage p:not(.l){display:block}.stage b{margin-right:6px}}
 /* Print: no navigation or buttons; the contact links show where they go. */
-@media print{.skip,.site-nav,.act{display:none}.p,.stage,.disc{break-inside:avoid}.links a::after{content:attr(href);margin-left:6px}}
+@media print{.skip,.site-nav,.act{display:none}.pointer li,.stage{break-inside:avoid}.links a::after{content:attr(href);margin-left:6px}}
 
-/* Motion: cards rise 2px with a soft shadow on hover or focus; off when the reader asks for less motion. */
-@media(prefers-reduced-motion:no-preference){
-.p{transition:transform .2s ease,box-shadow .2s ease}
-.p:has(a:hover),.p:focus-within{transform:translateY(-2px);box-shadow:0 8px 24px -12px rgba(29,27,24,.25)}
-}
