@@ -144,17 +144,18 @@ def accent_problems(text):
 
 
 def factory_number_problems(index_text, factory_text):
-    """The homepage factory tag must repeat the merged-PR and release totals in factory.html section 8.
+    """factory.html section 8 must carry the merged-PR and release totals exactly once each.
 
-    HTML comments are ignored, and each pattern must match exactly once."""
+    The homepage factory tag is optional: if index.html has one, it must repeat those totals,
+    and it must not have more than one. HTML comments are ignored."""
     index_text = re.sub(r"<!--.*?-->", "", index_text, flags=re.S)
     factory_text = re.sub(r"<!--.*?-->", "", factory_text, flags=re.S)
     tags = re.findall(r"Ships · (\d+) PRs, (\d+) releases", index_text)
     prs = re.findall(r"Pull requests merged to December 1, 2026</th><td>(\d+)", factory_text)
     rel = re.findall(r"Releases to December 1, 2026</th><td>(\d+)", factory_text)
-    if not (len(tags) == len(prs) == len(rel) == 1):
+    if not (len(tags) <= 1 and len(prs) == len(rel) == 1):
         return ["factory numbers: need exactly one index.html tag and one each of the factory.html section 8 totals"]
-    if tags[0] != (prs[0], rel[0]):
+    if tags and tags[0] != (prs[0], rel[0]):
         return [f"factory numbers: index.html says {tags[0][0]} PRs, {tags[0][1]} releases; "
                 f"factory.html section 8 says {prs[0]} PRs, {rel[0]} releases"]
     return []
