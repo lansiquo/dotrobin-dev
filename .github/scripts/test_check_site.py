@@ -190,7 +190,7 @@ class FactoryNumbersTest(unittest.TestCase):
                 self.assertEqual(len(check_site.factory_number_problems(self.INDEX, self.FACTORY.format(p=p, r=r))), 1)
 
     def test_missing_figures_fail(self):
-        self.assertEqual(len(check_site.factory_number_problems("<p>no tag</p>", self.FACTORY.format(p=111, r=14))), 1)
+        self.assertEqual(check_site.factory_number_problems("<p>no tag</p>", self.FACTORY.format(p=111, r=14)), [])
 
     def test_commented_out_tag_does_not_count(self):
         index = '<!-- <span>Ships · 112 PRs, 14 releases</span> -->' + self.INDEX
@@ -209,6 +209,19 @@ class FactoryNumbersTest(unittest.TestCase):
             self.INDEX + self.INDEX, self.FACTORY.format(p=111, r=14))), 1)
         self.assertEqual(len(check_site.factory_number_problems(
             self.INDEX, self.FACTORY.format(p=111, r=14) * 2)), 1)
+
+    def test_no_home_tag_with_factory_totals_passes(self):
+        self.assertEqual(check_site.factory_number_problems("<p>no tag</p>", self.FACTORY.format(p=111, r=14)), [])
+        self.assertEqual(check_site.factory_number_problems(
+            '<!-- <span>Ships · 111 PRs, 14 releases</span> -->', self.FACTORY.format(p=111, r=14)), [])
+
+    def test_no_home_tag_with_missing_or_duplicated_factory_total_fails(self):
+        releases_only = '<tr><th scope="row">Releases to December 1, 2026</th><td>14: x</td></tr>'
+        prs_only = '<tr><th scope="row">Pull requests merged to December 1, 2026</th><td>111: y</td></tr>'
+        for factory in (releases_only, prs_only, "", self.FACTORY.format(p=111, r=14) * 2,
+                        self.FACTORY.format(p=111, r=14) + prs_only, self.FACTORY.format(p=111, r=14) + releases_only):
+            with self.subTest(factory=factory):
+                self.assertEqual(len(check_site.factory_number_problems("<p>no tag</p>", factory)), 1)
 
     def test_real_site_agrees(self):
         site = pathlib.Path(__file__).resolve().parents[2] / "site"
