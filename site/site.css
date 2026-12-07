@@ -108,7 +108,7 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 @container (max-width:240px){.sign{gap:8px;padding:10px 12px;letter-spacing:.06em}.pointer h3{padding:16px 14px 0}.stat{padding:8px 14px 0}.stat+p{padding:8px 14px 18px}}
 .homepage code{font:.85em var(--mono)}
 
-/* Tools: one card per tool, the whole card a link: sign with number and name, the figure, then the line. */
+/* Tools: one card per tool, the whole card a link: sign with the number, the tool name as title, the figure, then the line. */
 .pointer li{container-type:inline-size}
 .pointer a{display:flex;flex-direction:column;height:100%}
 .pointer .sign{font-size:12.5px}
@@ -166,7 +166,8 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .content .notice{border-left:3px solid var(--blue);padding:2px 0 2px 18px;margin:24px 0}
 .content .project-stack{color:var(--muted)}
 
-/* "On this page": under the title; beside the column from 1201px (reading.js). */
+/* "On this page": under the title; beside the column from 1201px. The menu is closed in the markup, so a phone paints it
+   as reading.js leaves it; from 1201px CSS shows its links before reading.js opens it, so nothing moves when the script runs. */
 .reading-layout{position:relative;margin-top:32px}
 .contents-menu summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;color:var(--muted);cursor:pointer}
 .contents-menu summary::-webkit-details-marker{display:none}
@@ -174,7 +175,8 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .contents-menu nav{display:grid;border-left:1.5px solid var(--fg);padding:2px 0 2px 18px;margin-bottom:8px}
 .contents-menu nav a{display:flex;align-items:center;min-height:44px;font-size:15px;line-height:1.45;color:var(--muted)}
 .contents-menu nav a:is(:hover,:focus-visible,[aria-current]){color:var(--fg);text-decoration:underline;text-underline-offset:3px}
-@media(min-width:1201px){.contents-menu summary{pointer-events:none}.contents-menu summary span{display:none}}
+@media(min-width:1201px){.contents-menu summary span{display:none}}
+@supports selector(::details-content){@media(min-width:1201px){.contents-menu summary{pointer-events:none}.contents-menu::details-content{content-visibility:visible}}}
 @media(min-width:1340px){.reading-toc{position:absolute;top:0;bottom:0;right:calc(100% + 32px);width:210px}.contents-menu{position:sticky;top:32px;max-height:calc(100vh - 64px);overflow:auto}}
 .reading-body{min-width:0}
 .reading-body>h2:first-child{margin-top:40px}
