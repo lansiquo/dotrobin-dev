@@ -105,7 +105,7 @@ code{font-family:var(--mono);font-size:.85em}
 .map{align-self:start;margin-top:72px}
 .stream{grid-column:1/-1}
 }
-@media(max-width:599.98px){.map{display:none}}
+@media(max-width:599.98px){.map{display:none}.pointer{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.bar,.spread,.foot{padding-left:20px;padding-right:20px}.bar{padding-top:12px;padding-bottom:8px}.site-nav{gap:0 18px}.stage{grid-template-columns:26px minmax(0,1fr);padding:14px 16px 12px}.stage p:not(.l){display:block}.stage b{margin-right:6px}}
 /* Print: no navigation, buttons or map; the contact links show where they go. */
 @media print{body{background:none}.skip,.site-nav,.act,.map{display:none}.pointer li,.stage{break-inside:avoid}.links a::after{content:attr(href);margin-left:6px}}
