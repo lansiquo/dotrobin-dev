@@ -26,7 +26,7 @@
     el('a', { class: 'contact-action', href: `mailto:${email}?subject=${encodeURIComponent(subject)}` },
       'Write an email', el('span', { 'aria-hidden': 'true' }, '→')),
   ];
-  if (linkedin) rows.push(el('a', { class: 'contact-action', href: linkedin.href, target: '_blank', rel: 'noopener' },
+  if (linkedin) rows.push(el('a', { class: 'contact-action', href: linkedin.href, target: '_blank', rel: 'noopener noreferrer' },
     'Message me on LinkedIn', el('span', { 'aria-hidden': 'true' }, '↗')));
 
   const close = el('button', { type: 'button', class: 'contact-close', 'aria-label': 'Close' }, '×');
@@ -34,7 +34,7 @@
     el('div', { class: 'contact-head' },
       el('h2', { id: 'contact-title' }, 'Get in touch'), close),
     el('p', { class: 'contact-open' }, el('span', { class: 'contact-dot', 'aria-hidden': 'true' }),
-      'Open to senior application security and product security roles · Toronto or remote'),
+      'Open to senior DevSecOps, application security and product security roles · Toronto or remote'),
     el('p', { class: 'contact-why' },
       'Hiring, or want a walkthrough of sast-triage, sca-triage or one of the lab writeups? Email is the fastest way to reach me.'),
     ...rows, status);
