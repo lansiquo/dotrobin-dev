@@ -1,27 +1,27 @@
-/* Lab writeups: overview facts, result, a red attack-path panel and a blue remediation panel. Loaded after site.css on the five writeups only. */
-:root{--red-tint:#fdf4ef;--red-dot:#ffffff;--red-line:#efc7b0;--blue-edge:#1d4ed8;--blue-tint:#f2f5fd;--blue-line:#d5dff7}
+/* Lab writeups: overview facts, result, a red attack-path panel and a blue remediation panel, in the Trail Map palette (site.css). Loaded after site.css on the five writeups only. */
+:root{--red:#c8372d;--red-tint:#fbf1ef;--blue-tint:#eef3fb;--blue-line:#c9d7ee}
 .content .environment{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:24px 0;padding:0}
-.content .environment li{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:17px;overflow-wrap:anywhere}
-.content .result{display:inline-block;margin:0 0 12px;padding:4px 12px;border:1px solid var(--edge);border-radius:6px;font:14px/1.6 var(--mono);color:var(--accent)}
-mark.attack-key{background:none;color:var(--fg);border-bottom:1px solid var(--accent);padding:0;font:inherit}
+.content .environment li{margin:0;padding:14px 0;border-top:1.5px solid var(--fg);font-size:17px;overflow-wrap:anywhere}
+.content .result{display:inline-block;margin:0 0 12px;padding:4px 12px;border:1.5px solid var(--fg);border-radius:4px;background:var(--card);font:14px/1.6 var(--mono);color:var(--red)}
+mark.attack-key{background:none;color:var(--fg);border-bottom:1.5px solid var(--red);padding:0;font:inherit}
 
 /* Attack path: a red panel. A numbered list on narrow screens; numbered step cards in reading order from 900px. */
-.attack-path{margin:24px 0;padding:20px;border:1px solid var(--accent);border-left-width:3px;border-radius:0 8px 8px 0;background:var(--red-tint)}
+.attack-path{margin:24px 0;padding:20px;border:1.5px solid var(--red);border-left-width:4px;background:var(--red-tint)}
 .attack-path ol{list-style:none;counter-reset:attack-step;margin:0;padding:0;display:grid;gap:10px}
 .content .attack-path li{counter-increment:attack-step;display:flex;gap:12px;align-items:baseline;margin:0;color:var(--fg);font-size:16px;line-height:1.45;overflow-wrap:anywhere}
-.attack-path li::before{content:counter(attack-step,decimal-leading-zero);flex:none;min-width:2ch;font:13px/1 var(--mono);color:var(--accent)}
+.attack-path li::before{content:counter(attack-step,decimal-leading-zero);flex:none;min-width:2ch;font:13px/1 var(--mono);color:var(--red)}
 .attack-path li>span{min-width:0}
 @media(min-width:900px){
 .attack-path ol{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.content .attack-path li{flex-direction:column;gap:6px;padding:10px 14px;border:1px solid var(--red-line);border-radius:6px;background:var(--red-dot)}
+.content .attack-path li{flex-direction:column;gap:6px;padding:10px 14px;border:1.5px solid var(--fg);background:var(--card)}
 }
 
 /* Remediation: a blue panel, each finding beside its fix (stacked on narrow screens). */
-.defense-panel{margin:28px 0;padding:4px 24px;border:1px solid var(--blue-edge);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;background:var(--blue-tint)}
+.defense-panel{margin:28px 0;padding:4px 24px;border:1.5px solid var(--blue);border-left-width:4px;background:var(--blue-tint)}
 .finding-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:20px 0;border-top:1px solid var(--blue-line)}
 .finding-pair:first-child{border-top:0}
 .finding-observation,.finding-defense{min-width:0}
-.pair-label{display:block;margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.pair-label{display:block;margin:0 0 6px;color:var(--blue)}
 .content .finding-pair h3{margin:0 0 8px;font-size:24px}
 .content .finding-pair p{margin:0;font-size:17px}
 
