@@ -40,3 +40,7 @@ Distributed under SIL Open Font License 1.1; see OFL-Inter.txt.
 JetBrains Mono Regular, Latin subset (jetbrains-mono-regular-latin.woff2), used by every page.
 Made from jetbrains-mono-regular.woff2 above (SHA-256 a9cb1cd82332b23a47e3a1239d25d13c86d16c4220695e34b243effa999f45f2) with fontTools 4.55.3 (pyftsubset, brotli 1.1.0): the same Unicode ranges as inter-regular-latin.woff2; the subset drops the GSUB feature cv99 and name IDs 256 to 259 ("Classic construction", "Closed construction", "Broken equals ligatures", "Rased bar f"), leaving 18 of the original's 22 name records, and keeps every other name record and every other GSUB and GPOS feature; no outlines changed.
 Distributed under SIL Open Font License 1.1; see OFL-JetBrains-Mono.txt.
+
+Inter SemiBold, Latin subset (inter-semibold-latin.woff2), used for weight 600 text on every page.
+Made from inter-semibold.woff2 above (SHA-256 5cb7103e4e605989afebc03d989c79201e54b21b5183db33981f70db9178a301) with fontTools 4.55.3 (pyftsubset, brotli 1.1.0): Basic Latin and the punctuation the site sets in weight 600 (U+0020-007E, U+00A0, U+00B7, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2190-2193), the same ranges as the unicode-range in site.css; the subsetter's default layout features (GSUB calt, dnom, frac, locl, numr; GPOS kern); the name records for dropped features (IDs 256 to 277) go with them, leaving 18 of the original's 40; no outlines changed (all 108 characters compared after decomposing).
+Distributed under SIL Open Font License 1.1; see OFL-Inter.txt.

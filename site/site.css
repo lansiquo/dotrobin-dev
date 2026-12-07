@@ -1,15 +1,16 @@
-/* The Trail Map look, shared by every page (AGENTS.md): snow, ink, blue and green; Instrument Serif headlines, Inter text, JetBrains Mono labels; static contour lines (topo.svg) behind the page; section headers on a thick ink rule; white cards under ink trail signs. Writeups add writeups.css. No script. */
+/* The Trail Map look, shared by every page (AGENTS.md): snow, ink, blue and green; Instrument Serif headlines, Inter text, JetBrains Mono labels; static contour lines (topo.svg) behind the whole page; section headers on a thick ink rule; white cards under ink trail signs. Writeups add writeups.css. No script. */
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-regular.woff2) format("woff2");font-display:optional}
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-display:optional}
 @font-face{font-family:Inter;src:url(fonts/inter-regular-latin.woff2) format("woff2");font-display:optional}
+@font-face{font-family:Inter;src:url(fonts/inter-semibold-latin.woff2) format("woff2");font-weight:600 900;font-display:optional;unicode-range:U+0020-007E,U+00A0,U+00B7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2190-2193}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-regular-latin.woff2) format("woff2");font-display:optional}
 /* --muted keeps 4.5:1 on the darkest contour line as drawn (#dce0db on the home page), so muted text stays readable where a line crosses it. */
 :root{color-scheme:light;--bg:#f5f6f2;--fg:#0f1b2a;--text:#2b3847;--muted:#4b5767;--line:#d9ded8;--edge:#5b6878;--code:#e9ede7;--card:#ffffff;--snow:#e4ebf3;--blue:#1f5fbf;--green:#1e8a4c;--ok:#18743f;--accent:var(--blue);--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:Inter,Arial,Helvetica,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth}
-body{position:relative;margin:0;color:var(--fg);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
-/* Contours: one field top right behind the header and title, one lower down on the left; lighter on the reading pages. */
-body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(topo.svg) calc(50% + 460px) -870px/3200px 2400px no-repeat,url(topo.svg) calc(50% - 600px) 300px/3200px 2400px no-repeat;background-blend-mode:darken;opacity:.5}
+html{background:var(--bg);scroll-behavior:smooth;font-synthesis-weight:none}
+body{position:relative;min-height:100vh;margin:0;color:var(--fg);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+/* Contours: one field top right behind the header and title, one lower down on the left, both repeating so they reach the foot of every page (every ring sits inside its 3200 by 2400 tile, so no tile edge shows); lighter on the reading pages. */
+body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(topo.svg) calc(50% + 460px) -870px/3200px 2400px,url(topo.svg) calc(50% - 600px) 300px/3200px 2400px;background-blend-mode:darken;opacity:.5}
 .homepage::before{opacity:1}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
@@ -21,18 +22,17 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .skip:focus{top:8px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Header, the same on every page: the brand in mono, three links and Resume as a square ink button. */
+/* Header, the same on every page: the brand in mono and four plain links. */
 .bar{max-width:1440px;margin:auto;padding:20px 88px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
 .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--mono);color:var(--fg)}
 .site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px}
 .site-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 .site-nav a:is(:hover,:focus-visible),.brand:is(:hover,:focus-visible),.site-nav [aria-current]{color:var(--fg);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
-.site-nav .btn,.cta{border:1.5px solid var(--fg);border-radius:4px;background:var(--fg);color:#fff}
-.site-nav .btn{padding:0 18px}
-.site-nav .btn:is(:hover,:focus-visible),.cta:is(:hover,:focus-visible){border-color:var(--blue);background:var(--blue);color:#fff;text-decoration:none}
+.cta{border:1.5px solid var(--fg);border-radius:4px;background:var(--fg);color:#fff}
+.cta:is(:hover,:focus-visible){border-color:var(--blue);background:var(--blue);color:#fff;text-decoration:none}
 
 /* Mono caps labels: kickers, legend title, signs. */
-.kick,.key p,.sign,.map-hdr,.lede span,.proof span,.glance-kind,.contents-menu summary,.pair-label,.work .p .m{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.kick,.key p,.sign,.map-hdr,.m-num,.lede span,.proof span,.glance-kind,.contents-menu summary,.pair-label{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
 
 /* Section headers: a thick ink rule, then the mono number and a 44px serif title. */
 .sec,.content h2{display:flex;align-items:baseline;gap:18px;margin:72px 0 18px;padding-top:18px;border-top:1.5px solid var(--fg);font:400 clamp(32px,7vw,44px)/1.1 var(--serif);letter-spacing:-.005em;color:var(--fg);text-wrap:balance}
@@ -40,7 +40,7 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .content h2{display:block}
 
 /* Trail sign: an ink bar with a white marker and mono caps, over a white card with a 1.5px ink edge. */
-.sign{display:flex;align-items:center;gap:12px;min-height:48px;margin:0;padding:12px 20px;background:var(--fg);color:#fff;line-height:1.4}
+.sign,.content .sign{display:flex;align-items:center;gap:12px;min-height:48px;margin:0;padding:12px 20px;background:var(--fg);color:#fff;font-weight:400;line-height:1.4}
 .sign::before{content:"";flex:none;width:10px;height:10px;border:2px solid #fff;border-radius:50%}
 .sign .n::after{content:"·"/"";margin-left:12px}
 .card{border:1.5px solid var(--fg);background:var(--card)}
@@ -71,13 +71,15 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .key li+li{margin-top:5px}
 .sym{display:inline-block;min-width:2.4em;font-family:var(--mono);color:var(--fg)}
 
-/* Trail map card: decorative (aria-hidden); header bar, contours, mountain, tree line, lift line and three numbered runs. Hidden below 600px. */
+/* Trail map card: decorative (aria-hidden); header bar, contours, mountain, tree line, lift line and three numbered runs. The run labels are HTML over the drawing, so their text keeps its CSS size at every width. Hidden below 600px. */
 .map{max-width:690px;margin-top:48px;border:1.5px solid var(--fg);background:var(--card) url(topo.svg) 50% 45%/1700px 1275px no-repeat}
 .map-hdr{margin:0;padding:14px 18px;border-bottom:1.5px solid var(--fg);background:var(--card);font-size:12px}
 .map svg{display:block;width:100%;height:auto}
 .m-hill{fill:var(--card);stroke:var(--fg);stroke-width:2;stroke-linejoin:round}
 .m-snow{fill:var(--snow)}
-.m-tree{fill:#2e6b4a}
+.m-tree{fill:#2e6b4a;fill-opacity:.85}
+.m-facet{fill:var(--fg);fill-opacity:.08}
+.m-wave{fill:none;stroke:var(--fg);stroke-opacity:.25}
 .m-trees{fill:url(#m-trees)}
 .m-lift{stroke:var(--fg);stroke-width:1.6}
 .m-tower,.m-top{fill:var(--fg)}
@@ -85,10 +87,12 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .m-run.r1{stroke:var(--fg);stroke-dasharray:9 6}
 .m-run.r2{stroke:var(--blue)}
 .m-run.r3{stroke:var(--green)}
-.m-label rect{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
-.m-label .m-num{fill:var(--fg);stroke:none}
-.m-label text{font:15px var(--sans);fill:var(--fg)}
-.m-label .m-num+text{font:12px var(--mono);fill:#fff;letter-spacing:.08em}
+.map-art{position:relative}
+.m-label{position:absolute;top:39.3%;display:flex;align-items:center;gap:10px;margin:0;padding:8px 14px 8px 8px;border:1.5px solid var(--fg);background:var(--card);font:600 14px/1 var(--sans);white-space:nowrap}
+.m-num{padding:6px 8px;background:var(--fg);color:#fff;font-weight:400;font-size:12px;line-height:1;letter-spacing:.08em}
+.m-label.l1{left:13.9%}
+.m-label.l2{left:59.4%;top:65.3%}
+.m-label.l3{right:1.7%}
 
 /* Pipeline: six stage cards, each under a trail sign with its number and name. */
 .lede{margin:0;color:var(--muted);text-wrap:pretty}
@@ -115,7 +119,7 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .pointer a:is(:hover,:focus-visible) .sign{background:var(--blue)}
 .all{margin:14px 0 0}
 .human{margin:72px 0 0;font:italic 26px/1.4 var(--serif);color:var(--text);text-wrap:pretty}
-.more-link{display:inline-block;padding-block:12px;margin-left:4px;font:15px var(--sans);color:var(--fg);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px}
+.more-link{display:inline-flex;align-items:center;gap:.25em;min-height:44px;margin-left:4px;font:15px var(--sans);color:var(--fg);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px}
 .site-note{margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:1.6;color:var(--muted)}
 .homepage .links{margin-top:16px;display:flex;flex-wrap:wrap;gap:0 28px;font-size:15px}
 .homepage .foot{max-width:1440px;margin:56px auto 0;padding:0 88px 40px;font:13px var(--mono);color:var(--muted)}
@@ -129,11 +133,9 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .content li::marker{color:var(--edge)}
 .content .sca-workflow,.content .stats,.content .factory-tiles{padding:0}
 .content strong{color:var(--fg);font-weight:600}
-/* padding-block: inline links at least 24px tall, text unmoved. */
-.content p a,.content li a,.content dd a,.content td a,.content figcaption a{padding-block:4px;color:var(--fg);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}
+/* padding-block: inline links at least 44px tall at any font size, text unmoved (padding on an inline box does not move lines). */
+.content p a,.content li a,.content dd a,.content td a,.content figcaption a{padding-block:calc(22.5px - .6em);color:var(--fg);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}
 .content :is(p,li,dd,td,figcaption) a:is(:hover,:focus-visible){text-decoration-color:var(--fg);text-decoration-thickness:2px}
-/* In-page back links to Work and Writeups: 44px tap height from padding alone, so no line moves. */
-.reading-body a:is([href="work.html"],[href="writeups.html"]){padding-block:13px}
 .content [id]{scroll-margin-top:24px}
 
 /* Title block: mono kicker, serif title, dek, links, key numbers. */
@@ -166,7 +168,7 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .contents-menu summary::-webkit-details-marker{display:none}
 .contents-menu[open] summary span{transform:rotate(180deg)}
 .contents-menu nav{display:grid;border-left:1.5px solid var(--fg);padding:2px 0 2px 18px;margin-bottom:8px}
-.contents-menu nav a{padding:4px 0;font-size:15px;line-height:1.45;color:var(--muted)}
+.contents-menu nav a{display:flex;align-items:center;min-height:44px;font-size:15px;line-height:1.45;color:var(--muted)}
 .contents-menu nav a:is(:hover,:focus-visible,[aria-current]){color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 @media(min-width:1201px){.contents-menu summary{pointer-events:none}.contents-menu summary span{display:none}}
 @media(min-width:1340px){.reading-toc{position:absolute;top:0;bottom:0;right:calc(100% + 32px);width:210px}.contents-menu{position:sticky;top:32px;max-height:calc(100vh - 64px);overflow:auto}}
@@ -229,21 +231,19 @@ pre .flag{color:var(--blue)}
 /* Screenshots. Writeup panels: writeups.css. */
 figure{margin:28px 0}
 figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
-.evidence img{display:block;width:auto;max-width:100%;height:auto;border:1.5px solid var(--fg);border-radius:4px}
+.evidence img{display:block;max-width:100%;height:auto;border:1.5px solid var(--fg);border-radius:4px}
 .evidence a{display:block;max-width:100%}
-.evidence figcaption a{padding-block:2px 0;margin-top:-2px}
 .evidence-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border-radius:4px}
 @media(max-width:600px){.evidence-scroll img{max-width:none}}
 
-/* Software factory: the four control tiles as white cards. */
+/* Software factory: the four control tiles as white cards under trail signs. */
 .factory-glance{margin:40px 0}
 .content h2.glance-kind{margin:0 0 12px;padding:0;border:0;font:12.5px/1.5 var(--mono);letter-spacing:.14em;color:var(--muted)}
 .factory-tiles{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 0;padding:0}
-.content .factory-tiles li{display:flex;flex-direction:column;align-items:flex-start;min-width:0;margin:0;padding:20px 22px;border:1.5px solid var(--fg);background:var(--card)}
-.factory-tiles strong{font:400 40px/1.05 var(--serif);color:var(--fg)}
-.factory-tiles li:first-child strong{color:var(--blue)}
-.content .factory-tiles p{margin:8px 0;font-size:17px}
-.content .factory-tiles a{margin-top:auto;font-size:14px;color:var(--fg);padding-block:4px 0}
+.content .factory-tiles li{display:flex;flex-direction:column;align-items:flex-start;min-width:0;margin:0;border:1.5px solid var(--fg);background:var(--card)}
+.factory-tiles .sign{align-self:stretch}
+.content .factory-tiles p{margin:14px 22px 8px;font-size:17px}
+.content .factory-tiles a{display:inline-flex;align-items:center;min-height:44px;margin:auto 22px 10px;font-size:14px;color:var(--fg)}
 
 /* Footer: home and next page, contact links, name line. */
 .end{max-width:760px;margin:80px auto 0;padding:0 24px 56px}
@@ -274,7 +274,7 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .contact-why{margin:0 0 18px;font-size:17px;color:var(--muted)}
 .contact-email{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
 .contact-address{flex:1;min-width:0;overflow-wrap:anywhere;font:14px var(--mono);user-select:all}
-.contact-copy{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:4px;background:var(--fg);color:#fff;font:600 14px var(--sans)}
+.contact-copy{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:var(--fg);color:#fff;font:600 14px var(--sans)}
 .contact-copy:hover{background:var(--blue)}
 .contact-action{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 2px;border-bottom:1px solid var(--line);color:var(--fg)}
 .contact-action:last-of-type{border-bottom:0}
@@ -293,29 +293,28 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .content .lab-list h2.lab small{margin-left:10px;font:12.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .content .lab-list p{grid-column:2;margin:0}
 
-/* Work page (work.html): one sign card per tool, two across from 1024px with the factory spanning both; then the disclosure card. */
-.work .cards{display:grid;gap:24px;margin-top:8px}
+/* Work page (work.html): one sign card per tool, two across from 1024px with the factory spanning both; then the disclosure card under its own sign. */
+.work .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:8px}
 .work .p{display:flex;flex-direction:column;border:1.5px solid var(--fg);background:var(--card)}
-.work .p .m{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--fg);color:#fff;line-height:1.4}
-.work .p .m::before{content:"";flex:none;width:10px;height:10px;border:2px solid #fff;border-radius:50%}
 .content.work h3{margin:16px 22px 0;font-size:30px;line-height:1.2}
 .content.work .p p{margin:6px 22px 0}
 .content.work .p p:last-child{margin-bottom:18px}
-.content.work .disc p{margin:4px 0 0}
+.content.work .disc p{margin:14px 22px 0}
 .content.work .l{margin-top:10px;font-size:14px;color:var(--muted)}
-.content.work .l a{display:inline-block;padding-block:6px;color:var(--fg);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px}
+.content.work .disc .l{margin-bottom:12px}
+.content.work .l a{display:inline-flex;align-items:center;gap:.25em;min-height:44px;color:var(--fg);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px}
 .content.work .l a:is(:hover,:focus-visible){text-decoration-color:var(--fg);text-decoration-thickness:2px}
 .work .p:has(a:is(:hover,:focus-visible)){border-color:var(--blue)}
-.work .p:has(a:is(:hover,:focus-visible)) .m{background:var(--blue)}
-.work .disc{margin-top:24px;padding:18px 22px;border:1.5px solid var(--fg);background:var(--card)}
-.content.work .disc h3{margin:0;font-size:26px;line-height:1.25}
+.work .p:has(a:is(:hover,:focus-visible)) .sign{background:var(--blue)}
+.work .disc{margin-top:24px;border:1.5px solid var(--fg);background:var(--card)}
+.content.work .disc .sign{margin:0;font:12.5px/1.4 var(--mono)}
 
 /* Transitions change colour only, and only when motion is welcome. */
-@media(prefers-reduced-motion:no-preference){.pointer a,.sign,.cta,.site-nav .btn,.work .p,.work .p .m,.project-link{transition:background-color .15s,border-color .15s,color .15s}}
+@media(prefers-reduced-motion:no-preference){.pointer a,.sign,.cta,.work .p,.project-link{transition:background-color .15s,border-color .15s,color .15s}}
 
 @media(min-width:600px){.pointer{grid-template-columns:repeat(3,minmax(0,1fr))}.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){
-.spread{grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:0 40px}
+.spread{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 .ident{padding-top:72px}
 .map{align-self:start;margin-top:72px}
 .stream{grid-column:1/-1}
@@ -323,6 +322,7 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .work .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .work .p.green{grid-column:1/-1}
 }
+@media(min-width:1280px){.spread{grid-template-columns:minmax(0,600px) minmax(0,1fr)}}
 @media(max-width:1199.98px){.bar,.spread,.homepage .foot{padding-left:40px;padding-right:40px}}
 @media(max-width:599.98px){.map{display:none}}
 @media(max-width:600px){
