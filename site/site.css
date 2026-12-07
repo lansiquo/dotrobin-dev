@@ -42,7 +42,7 @@ img{max-width:100%;height:auto}
 .wrap{max-width:1256px;margin:0 auto;padding:0 48px}
 .intro-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;padding:76px 0 64px;align-items:start}
 .name{margin:0 0 12px;font:700 24px/1.2 var(--sans);letter-spacing:-.01em}
-.homepage .kick{margin:0;color:var(--blue)}
+.homepage .kick{margin:0;letter-spacing:.05em;color:var(--blue)}
 .tag{margin:18px 0 22px;font:800 54px/1.08 var(--sans);letter-spacing:-.025em}
 .tag span{color:var(--blue)}
 .intro{max-width:600px;margin:0;font-size:19px;color:var(--text)}
@@ -73,12 +73,12 @@ img{max-width:100%;height:auto}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
 .rows{margin:0;padding:0;list-style:none}
 .rows li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:4px 0;border-top:1px solid var(--line);font-size:15.5px;align-items:baseline}
-.rows li>span:first-child{padding-top:2px;font:600 13px var(--sans);color:var(--quiet)}
+.rows li>span:not(.sev){padding-top:2px;font:600 13px var(--sans);color:var(--quiet)}
 .rows a{display:block;padding:10px 0;min-height:44px}
 .rows a:is(:hover,:focus-visible){color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 .rows b{font-weight:600}
 .sev{display:inline-block;padding:3px 8px;border-radius:6px;font:600 11.5px/1.5 var(--sans);letter-spacing:.04em;text-transform:uppercase}
-.rows li>.sev{justify-self:start}
+.rows li>.sev{justify-self:start;margin-top:2px}
 .sev.hi{background:#fee2e2;color:#991b1b}
 .sev.me{background:#fef3c7;color:#92400e}
 .sev.lo{background:#e0f2fe;color:#075985}
@@ -317,7 +317,10 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .wrap,.homepage .foot{padding-left:32px;padding-right:32px}
 }
 @media(max-width:600px){
-.bar{--pad:20px;padding-top:10px;padding-bottom:10px;gap:0 16px}
+.bar{--pad:20px;position:relative;padding-top:10px;padding-bottom:10px;gap:0 16px}
+/* Phones: the site name and the Resume button share the first row; the three links take the row below. */
+.bar>.site-nav{flex-basis:100%}
+.site-nav .cta{position:absolute;top:10px;right:var(--pad)}
 .wrap,.homepage .foot{padding-left:20px;padding-right:20px}
 .site-nav{gap:0 16px}
 .tag{font-size:38px}
