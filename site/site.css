@@ -1,4 +1,4 @@
-/* The Trail Map look, shared by every page (AGENTS.md): snow, ink, blue and green; Instrument Serif headlines, Inter text, JetBrains Mono labels; static contour lines (topo.svg) behind the whole page; section headers on a thick ink rule; white cards under ink trail signs. Writeups add writeups.css. No script. */
+/* Trail Map look for every page (AGENTS.md): snow, ink, blue, green; serif, Inter, mono; contours (topo.svg) in the top band; ink rule headers; trail signs on tool cards only. No script. */
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-regular.woff2) format("woff2");font-display:optional}
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-display:optional}
 @font-face{font-family:Inter;src:url(fonts/inter-regular-latin.woff2) format("woff2");font-display:optional}
@@ -8,9 +8,9 @@
 :root{color-scheme:light;--bg:#f5f6f2;--fg:#0f1b2a;--text:#2b3847;--muted:#4b5767;--line:#d9ded8;--edge:#5b6878;--code:#e9ede7;--card:#ffffff;--snow:#e4ebf3;--blue:#1f5fbf;--green:#1e8a4c;--ok:#18743f;--accent:var(--blue);--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:Inter,Arial,Helvetica,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;font-synthesis-weight:none}
-body{position:relative;min-height:100vh;margin:0;color:var(--fg);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
-/* Contours: one field top right behind the header and title, one lower down on the left, both repeating so they reach the foot of every page (every ring sits inside its 3200 by 2400 tile, so no tile edge shows); lighter on the reading pages. */
-body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(topo.svg) calc(50% + 460px) -870px/3200px 2400px,url(topo.svg) calc(50% - 600px) 300px/3200px 2400px;background-blend-mode:darken;opacity:.5}
+body{position:relative;min-height:100vh;margin:0;color:var(--fg);font:18px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+/* Contours: top band only, faded out by a mask, never behind reading text; lighter on reading pages. */
+body::before{content:"";position:absolute;inset:0 0 auto;height:1100px;z-index:-1;pointer-events:none;background:url(topo.svg) calc(50% + 520px) -900px/3200px 2400px no-repeat;opacity:.5;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .homepage::before{opacity:1}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
@@ -22,8 +22,8 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .skip:focus{top:8px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Header, the same on every page: the brand in mono and four plain links. */
-.bar{max-width:1440px;margin:auto;padding:20px 88px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
+/* Header: the brand in mono and four plain links. */
+.bar{max-width:1440px;margin:auto;padding:28px 88px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;font-size:15px;color:var(--muted)}
 .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--mono);color:var(--fg)}
 .site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px}
 .site-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
@@ -32,46 +32,46 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .cta:is(:hover,:focus-visible){border-color:var(--blue);background:var(--blue);color:#fff;text-decoration:none}
 
 /* Mono caps labels: kickers, legend title, signs. */
-.kick,.key p,.sign,.map-hdr,.m-num,.lede span,.proof span,.glance-kind,.contents-menu summary,.pair-label{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.kick{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.sign,.map-hdr,.m-num,.lede span,.proof span,.glance-kind,.contents-menu summary,.pair-label{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
 
 /* Section headers: a thick ink rule, then the mono number and a 44px serif title. */
-.sec,.content h2{display:flex;align-items:baseline;gap:18px;margin:72px 0 18px;padding-top:18px;border-top:1.5px solid var(--fg);font:400 clamp(32px,7vw,44px)/1.1 var(--serif);letter-spacing:-.005em;color:var(--fg);text-wrap:balance}
+.sec,.content h2{display:flex;align-items:baseline;gap:18px;margin:120px 0 18px;padding-top:22px;border-top:1.5px solid var(--fg);font:400 clamp(32px,7vw,44px)/1.1 var(--serif);letter-spacing:-.005em;color:var(--fg);text-wrap:balance}
 .sec i{font:13px var(--mono);font-style:normal;color:var(--fg)}
 .content h2{display:block}
 
-/* Trail sign: an ink bar with a white marker and mono caps, over a white card with a 1.5px ink edge. */
-.sign,.content .sign{display:flex;align-items:center;gap:12px;min-height:48px;margin:0;padding:12px 20px;background:var(--fg);color:#fff;font-weight:400;line-height:1.4}
+/* Trail sign: an ink bar with a white marker, on the tool cards only. */
+.sign{display:flex;align-items:center;gap:12px;min-height:48px;margin:0;padding:12px 20px;background:var(--fg);color:#fff;font-weight:400;line-height:1.4}
 .sign::before{content:"";flex:none;width:10px;height:10px;border:2px solid #fff;border-radius:50%}
-.sign .n::after{content:"·"/"";margin-left:12px}
 .card{border:1.5px solid var(--fg);background:var(--card)}
 
 /* ---------- Home page ---------- */
 .spread{max-width:1440px;margin:0 auto;padding:0 88px;display:grid;grid-template-columns:minmax(0,1fr)}
-.ident{padding-top:64px}
+.ident{padding-top:88px}
 .homepage .kick{color:var(--muted)}
-.name{margin:26px 0 0;font:600 19px/1.3 var(--sans)}
-.tag{margin:14px 0 26px;font:400 clamp(46px,10vw,76px)/1.02 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.name{margin:14px 0 0;font:600 19px/1.3 var(--sans)}
+.tag{margin:18px 0 28px;font:400 clamp(46px,9vw,72px)/1.02 var(--serif);letter-spacing:-.01em;text-wrap:balance}
 .tag span{font-style:italic;color:var(--blue)}
-.intro{max-width:540px;margin:0;color:var(--text);text-wrap:pretty}
-.open{margin:22px 0 0;padding-left:22px;text-indent:-22px;font-size:15px;line-height:1.5}
+.intro{max-width:560px;margin:0;font-size:18.5px;color:var(--text);text-wrap:pretty}
+.open{margin:26px 0 0;padding-left:22px;text-indent:-22px;font-size:16px;line-height:1.5}
 .open::before{content:"";display:inline-block;width:9px;height:9px;margin:0 13px 0 4px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #d5e8dc;vertical-align:1px}
 .nw{white-space:nowrap}
-.proof{margin:14px 0 0;font-size:15px;color:var(--muted)}
+.proof{margin:20px 0 0;font-size:14.5px;color:var(--muted)}
 .proof span,.lede span{margin-right:8px;color:var(--fg)}
 .proof a,.stage .l a,.site-note a,.homepage .links a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px}
 :is(.proof,.stage .l,.site-note,.homepage .links) a:is(:hover,:focus-visible),.more-link:is(:hover,:focus-visible){text-decoration-color:var(--fg);text-decoration-thickness:2px}
-.act{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
 .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;font:600 14px var(--sans)}
 .cta.ghost{background:none;color:var(--fg)}
 .cta.ghost:is(:hover,:focus-visible){background:var(--card);border-color:var(--blue);color:var(--blue)}
 
-/* Key: how the tools rank a finding, the legend box. */
-.key{display:inline-block;margin-top:36px;padding:16px 22px 18px;border:1.5px solid var(--fg);background:var(--card);font-size:14px;line-height:1.5}
-.key p{margin:0 0 6px;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.1em;text-transform:none}
-.key li+li{margin-top:5px}
+/* Key: one quiet line under the map art; under the tool cards on phones. */
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:14px 18px;border-top:1.5px solid var(--fg);background:var(--card);font-size:14px;line-height:1.5}
+.key p{margin:0;font:11.5px var(--mono);letter-spacing:.1em;color:var(--muted)}
+.key ul{display:flex;flex-wrap:wrap;gap:4px 20px}
 .sym{display:inline-block;min-width:2.4em;font-family:var(--mono);color:var(--fg)}
 
-/* Trail map card: decorative (aria-hidden); header bar, contours, mountain, tree line, lift line and three numbered runs. The run labels are HTML over the drawing, so their text keeps its CSS size at every width. Hidden below 600px. */
+/* Trail map card: header and drawing decorative (aria-hidden), the key not. Run labels are HTML over the drawing. Header and drawing hidden below 600px. */
 .map{max-width:690px;margin-top:48px;border:1.5px solid var(--fg);background:var(--card) url(topo.svg) 50% 45%/1700px 1275px no-repeat}
 .map-hdr{margin:0;padding:14px 18px;border-bottom:1.5px solid var(--fg);background:var(--card);font-size:12px}
 .map svg{display:block;width:100%;height:auto}
@@ -94,33 +94,36 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .m-label.l2{left:59.4%;top:65.3%}
 .m-label.l3{right:1.7%}
 
-/* Pipeline: six stage cards, each under a trail sign with its number and name. */
 .lede{margin:0;color:var(--muted);text-wrap:pretty}
-.stages,.pointer{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin:26px 0 0;padding:0;list-style:none}
-.stage{container-type:inline-size;display:flex;flex-direction:column}
-.stage .sign h3{min-width:0;margin:0;font:inherit}
-.stage .body{flex:1;padding:16px 22px 14px}
-.stage p{margin:4px 0 0;line-height:1.6;color:var(--text);text-wrap:pretty}
-.stage p:not(.l){display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 8px}
-.stage b{padding-top:3px;font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg)}
-.stage .l{margin-top:8px;padding-top:6px;border-top:1px solid var(--line);color:var(--muted)}
+/* Pipeline: one dashed trail, a number square per stage, labels in a 128px column. */
+.stages{list-style:none;max-width:900px;margin:34px 0 0 14px;padding:0;border-left:2px dashed var(--fg)}
+.stage .n{position:absolute;left:-15px;top:4px;display:flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--fg);color:#fff;font:12px/1 var(--mono)}
+.stage{container-type:inline-size;position:relative;padding:0 0 44px 40px}
+.stage h3{min-width:0;margin:0;font:400 30px/1.2 var(--serif);color:var(--fg);text-wrap:balance}
+.stage .body{padding-top:10px}
+.stage p{margin:8px 0 0;font-size:17px;line-height:1.65;color:var(--text);text-wrap:pretty}
+.stage p:not(.l){display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 8px}
+.stage b{padding-top:5px;font:11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stage .l{margin-top:6px;font-size:15px;color:var(--muted)}
 @container (max-width:380px){.stage p:not(.l){display:block}.stage b{margin-right:6px}}
-@container (max-width:240px){.sign{gap:8px;padding:10px 12px;letter-spacing:.06em}.pointer h3{padding:16px 14px 0}.stat{padding:8px 14px 0}.stat+p{padding:8px 14px 18px}}
+@container (max-width:240px){.sign{gap:8px;padding:10px 12px;letter-spacing:.06em}.pointer h3{padding:16px 14px 0}.pointer .stat{padding:8px 14px 0}.stat+p{padding:8px 14px 18px}}
 .homepage code{font:.85em var(--mono)}
 
-/* Tools: one card per tool, the whole card a link: sign with the number, the tool name as title, the figure, then the line. */
+/* Tools: one card per tool, the whole card a link. */
+.pointer{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin:26px 0 0;padding:0;list-style:none}
 .pointer li{container-type:inline-size}
 .pointer a{display:flex;flex-direction:column;height:100%}
-.pointer .sign{font-size:12.5px}
 /* Card titles on Home and Work: one style, Inter Semibold. */
 .pointer h3,.content.work .p h3{font:600 26px/1.2 var(--sans);letter-spacing:-.02em;color:var(--fg);text-wrap:balance}
-.pointer h3{margin:0;padding:18px 22px 0}
-.stat{margin:0;padding:8px 22px 0;font:13px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
-.stat+p{margin:0;padding:10px 22px 22px;font-size:15.5px;color:var(--text);text-wrap:pretty}
+.pointer h3{margin:0;padding:22px 26px 0}
+/* Tool card figure line (Home and Work). */
+.stat,.content .stat{margin:0;font:600 15px/1.5 var(--sans);color:var(--blue)}
+.pointer .stat{padding:8px 26px 0}
+.stat+p{margin:0;padding:10px 26px 28px;font-size:16.5px;line-height:1.6;color:var(--text);text-wrap:pretty}
 .pointer a:is(:hover,:focus-visible){border-color:var(--blue)}
 .pointer a:is(:hover,:focus-visible) .sign{background:var(--blue)}
 .all{margin:14px 0 0}
-.human{margin:72px 0 0;font:italic 26px/1.4 var(--serif);color:var(--text);text-wrap:pretty}
+.human{margin:110px 0 0;font:italic 26px/1.4 var(--serif);color:var(--text);text-wrap:pretty}
 .more-link{display:inline-flex;align-items:center;gap:.25em;min-height:44px;margin-left:4px;font:15px var(--sans);color:var(--fg);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px}
 .site-note{margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:1.6;color:var(--muted)}
 .homepage .links{margin-top:16px;display:flex;flex-wrap:wrap;gap:0 28px;font-size:15px}
@@ -242,14 +245,14 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .evidence-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border-radius:4px}
 @media(max-width:600px){.evidence-scroll img{max-width:none}}
 
-/* Software factory: the four control tiles as white cards under trail signs. */
+/* Software factory: the four controls under a thick ink rule. */
 .factory-glance{margin:40px 0}
 .content h2.glance-kind{margin:0 0 12px;padding:0;border:0;font:12.5px/1.5 var(--mono);letter-spacing:.14em;color:var(--muted)}
-.factory-tiles{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 0;padding:0}
-.content .factory-tiles li{display:flex;flex-direction:column;align-items:flex-start;min-width:0;margin:0;border:1.5px solid var(--fg);background:var(--card)}
-.factory-tiles .sign{align-self:stretch}
-.content .factory-tiles p{margin:14px 22px 8px;font-size:17px}
-.content .factory-tiles a{display:inline-flex;align-items:center;min-height:44px;margin:auto 22px 10px;font-size:14px;color:var(--fg)}
+.factory-tiles{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px;margin:20px 0 0;padding:0}
+.content .factory-tiles li{display:flex;flex-direction:column;align-items:flex-start;min-width:0;margin:0;padding-top:16px;border-top:1.5px solid var(--fg)}
+.content .factory-tiles strong{font:600 18px/1.4 var(--sans)}
+.content .factory-tiles p{margin:6px 0 8px;font-size:17px}
+.content .factory-tiles a{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;font-size:14px;color:var(--fg)}
 
 /* Footer: home and next page, contact links, name line. */
 .end{max-width:760px;margin:80px auto 0;padding:0 24px 56px}
@@ -299,13 +302,15 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .content .lab-list h2.lab small{margin-left:10px;font:12.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .content .lab-list p{grid-column:2;margin:0}
 
-/* Work page (work.html): one sign card per tool, two across from 1024px with the factory spanning both; then the disclosure card under its own sign. */
+/* Work page: tool cards two across from 1024px, the factory spanning both; then the disclosure card. */
 .work .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:8px}
 .work .p{display:flex;flex-direction:column;border:1.5px solid var(--fg);background:var(--card)}
-.content.work .p h3{margin:16px 22px 0}
-.content.work .p p{margin:6px 22px 0}
-.content.work .p p:last-child{margin-bottom:18px}
-.content.work .disc p{margin:14px 22px 0}
+.content.work .p h3{margin:4px 26px 0}
+.content.work .p p{margin:6px 26px 0}
+.content.work .p .stat{margin-top:20px}
+.content.work .p p:last-child{margin-bottom:22px}
+.content.work .disc h3{margin:22px 26px 0}
+.content.work .disc p{margin:10px 26px 0}
 .content.work .l{margin-top:10px;font-size:14px;color:var(--muted)}
 .content.work .disc .l{margin-bottom:12px}
 .content.work .l a{display:inline-flex;align-items:center;gap:.25em;min-height:44px;color:var(--fg);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px}
@@ -313,29 +318,26 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .work .p:has(a:is(:hover,:focus-visible)){border-color:var(--blue)}
 .work .p:has(a:is(:hover,:focus-visible)) .sign{background:var(--blue)}
 .work .disc{margin-top:24px;border:1.5px solid var(--fg);background:var(--card)}
-.content.work .disc .sign{margin:0;font:12.5px/1.4 var(--mono)}
 
 /* Transitions change colour only, and only when motion is welcome. */
 @media(prefers-reduced-motion:no-preference){.pointer a,.sign,.cta,.work .p,.project-link{transition:background-color .15s,border-color .15s,color .15s}}
 
-@media(min-width:600px){.pointer{grid-template-columns:repeat(3,minmax(0,1fr))}.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:600px){.pointer{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1024px){
 .spread{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-.ident{padding-top:72px}
 .map{align-self:start;margin-top:72px}
 .stream{grid-column:1/-1}
-.stages{grid-template-columns:repeat(3,minmax(0,1fr))}
 .work .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .work .p.green{grid-column:1/-1}
 }
 @media(min-width:1280px){.spread{grid-template-columns:minmax(0,600px) minmax(0,1fr)}}
 @media(max-width:1199.98px){.bar,.spread,.homepage .foot{padding-left:40px;padding-right:40px}}
-@media(max-width:599.98px){.map{display:none}}
+/* Phones: only the key of the map card shows, placed after #projects. */
+@media(max-width:599.98px){.map,.stream{display:contents}.map-hdr,.map-art{display:none}.key{order:1;margin-top:40px;padding-inline:0;background:none}.stream>:not(#projects){order:2}}
 @media(max-width:600px){
 .bar,.spread,.homepage .foot{padding-left:20px;padding-right:20px}
 .bar{padding-top:12px;padding-bottom:8px}
 .site-nav{gap:0 18px}
-.ident{padding-top:40px}
 .content{padding:40px 20px 0}
 .end{padding:0 20px 48px}
 .content .sca-workflow-step{padding-left:40px}
@@ -345,4 +347,4 @@ pre{padding:14px 16px}
 .more summary{padding:0 16px}
 }
 /* Print: no navigation, buttons or map; the contact links show where they go. */
-@media print{body::before{display:none}.skip,.site-nav,.act,.map{display:none}.reading-toc{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere}.pointer li,.stage,.work .p,.work .disc{break-inside:avoid}.homepage .links a::after{content:attr(href);margin-left:6px}}
+@media print{body::before{display:none}.skip,.site-nav,.act,.map-hdr,.map-art{display:none}.reading-toc{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere}.pointer li,.stage,.work .p,.work .disc{break-inside:avoid}.homepage .links a::after{content:attr(href);margin-left:6px}}
