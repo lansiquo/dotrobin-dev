@@ -1,36 +1,29 @@
-/* Lab writeups: overview facts, result, a red attack-path panel and a blue remediation panel, in the Trail Map palette (site.css). Loaded after site.css on the five writeups only. */
-:root{--red:#c8372d;--red-tint:#fbf1ef;--blue-tint:#eef3fb;--blue-line:#c9d7ee}
+/* Lab writeups: overview facts, result, the attack path as a numbered trail and remediation in plain columns, in the Trail Map palette (site.css). Loaded after site.css on the five writeups only. */
+:root{--red:#c8372d}
 .content .environment{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:24px 0;padding:0}
 .content .environment li{margin:0;padding:14px 0;border-top:1.5px solid var(--fg);font-size:17px;overflow-wrap:anywhere}
 .content .result{display:inline-block;margin:0 0 12px;padding:4px 12px;border:1.5px solid var(--fg);border-radius:4px;background:var(--card);font:14px/1.6 var(--mono);color:var(--red)}
 mark.attack-key{background:none;color:var(--fg);border-bottom:1.5px solid var(--red);padding:0;font:inherit}
 
-/* Attack path: a red panel. A numbered list on narrow screens; numbered step cards in reading order from 900px. */
-.attack-path{margin:24px 0;padding:20px;border:1.5px solid var(--red);border-left-width:4px;background:var(--red-tint)}
-.attack-path ol{list-style:none;counter-reset:attack-step;margin:0;padding:0;display:grid;gap:10px}
-.content .attack-path li{counter-increment:attack-step;display:flex;gap:12px;align-items:baseline;margin:0;color:var(--fg);font-size:16px;line-height:1.45;overflow-wrap:anywhere}
-.attack-path li::before{content:counter(attack-step,decimal-leading-zero);flex:none;min-width:2ch;font:13px/1 var(--mono);color:var(--red)}
-.attack-path li>span{min-width:0}
-@media(min-width:900px){
-.attack-path ol{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.content .attack-path li{flex-direction:column;gap:6px;padding:10px 14px;border:1.5px solid var(--fg);background:var(--card)}
-}
+/* Attack path: a numbered trail (the dashed line and number squares come from site.css), one step per line. */
+.attack-path{margin:28px 0}
+.content .attack-path li{counter-increment:attack-step;position:relative;margin:0;padding:0 0 18px 40px;color:var(--fg);line-height:1.5;overflow-wrap:anywhere}
+.content .attack-path li:last-child{padding-bottom:0}
+.attack-path ol{counter-reset:attack-step;margin:0 0 0 14px;padding:0}
+.attack-path li::before{content:counter(attack-step,decimal-leading-zero);top:0}
 
-/* Remediation: a blue panel, each finding beside its fix (stacked on narrow screens). */
-.defense-panel{margin:28px 0;padding:4px 24px;border:1.5px solid var(--blue);border-left-width:4px;background:var(--blue-tint)}
-.finding-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:20px 0;border-top:1px solid var(--blue-line)}
-.finding-pair:first-child{border-top:0}
+/* Remediation: plain columns, each finding beside its fix (stacked on narrow screens), between hairline rules. */
+.defense-panel{margin:28px 0;border-bottom:1px solid var(--line)}
+.finding-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;padding:22px 0;border-top:1px solid var(--line)}
 .finding-observation,.finding-defense{min-width:0}
-.pair-label{display:block;margin:0 0 6px;color:var(--blue)}
+.pair-label{display:block;margin:0 0 6px;color:var(--muted)}
 .content .finding-pair h3{margin:0 0 8px;font-size:24px}
-.content .finding-pair p{margin:0;font-size:17px}
+.content .finding-pair p{margin:0}
 
 @media(max-width:650px){
-.defense-panel{padding:4px 16px}
 .finding-pair{grid-template-columns:minmax(0,1fr);gap:12px}
 }
 @media(max-width:600px){
 .content .environment{grid-template-columns:minmax(0,1fr)}
-.attack-path{padding:18px 14px}
 }
-@media print{.attack-path,.defense-panel{background:none}.finding-pair{break-inside:avoid}}
+@media print{.finding-pair{break-inside:avoid}}

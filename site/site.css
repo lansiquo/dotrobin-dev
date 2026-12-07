@@ -1,4 +1,4 @@
-/* Trail Map look for every page (AGENTS.md): snow, ink, blue, green; serif, Inter, mono; contours (topo.svg) in the top band; ink rule headers; trail signs on tool cards only. No script. */
+/* Trail Map look for every page (AGENTS.md). No script. */
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-regular.woff2) format("woff2");font-display:optional}
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-display:optional}
 @font-face{font-family:Inter;src:url(fonts/inter-regular-latin.woff2) format("woff2");font-display:optional}
@@ -9,9 +9,10 @@
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;font-synthesis-weight:none}
 body{position:relative;min-height:100vh;margin:0;color:var(--fg);font:18px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
-/* Contours: top band only, faded out by a mask, never behind reading text; lighter on reading pages. */
-body::before{content:"";position:absolute;inset:0 0 auto;height:1100px;z-index:-1;pointer-events:none;background:url(topo.svg) calc(50% + 520px) -900px/3200px 2400px no-repeat;opacity:.5;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+/* Contours: top band only, mask-faded; on writeups and case studies also faded out before the text column. */
+body::before{content:"";position:absolute;inset:0 0 auto;height:1100px;z-index:-1;pointer-events:none;background:url(topo.svg) calc(50% + 520px) -900px/3200px 2400px no-repeat;opacity:.5;mask:linear-gradient(#000 55%,#0000)}
 .homepage::before{opacity:1}
+body:has(.writeup,.sca-article)::before{mask:linear-gradient(#000 55%,#0000),linear-gradient(90deg,#0000 calc(50% + 400px),#000 calc(50% + 480px));mask-composite:intersect}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
@@ -71,7 +72,7 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .key ul{display:flex;flex-wrap:wrap;gap:4px 20px}
 .sym{display:inline-block;min-width:2.4em;font-family:var(--mono);color:var(--fg)}
 
-/* Trail map card: header and drawing decorative (aria-hidden), the key not. Run labels are HTML over the drawing. Header and drawing hidden below 600px. */
+/* Trail map card: header and drawing decorative (aria-hidden), the key not; drawing hidden below 600px. */
 .map{max-width:690px;margin-top:48px;border:1.5px solid var(--fg);background:var(--card) url(topo.svg) 50% 45%/1700px 1275px no-repeat}
 .map-hdr{margin:0;padding:14px 18px;border-bottom:1.5px solid var(--fg);background:var(--card);font-size:12px}
 .map svg{display:block;width:100%;height:auto}
@@ -95,9 +96,10 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .m-label.l3{right:1.7%}
 
 .lede{margin:0;color:var(--muted);text-wrap:pretty}
-/* Pipeline: one dashed trail, a number square per stage, labels in a 128px column. */
-.stages{list-style:none;max-width:900px;margin:34px 0 0 14px;padding:0;border-left:2px dashed var(--fg)}
-.stage .n{position:absolute;left:-15px;top:4px;display:flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--fg);color:#fff;font:12px/1 var(--mono)}
+/* Trail: dashed ink line, ink number square per step (pipeline; attack path in writeups.css). */
+.stages,.attack-path ol{list-style:none;border-left:2px dashed var(--fg)}
+.stages{max-width:900px;margin:34px 0 0 14px;padding:0}
+.stage .n,.attack-path li::before{position:absolute;left:-15px;top:4px;display:flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--fg);color:#fff;font:12px/1 var(--mono)}
 .stage{container-type:inline-size;position:relative;padding:0 0 44px 40px}
 .stage h3{min-width:0;margin:0;font:400 30px/1.2 var(--serif);color:var(--fg);text-wrap:balance}
 .stage .body{padding-top:10px}
