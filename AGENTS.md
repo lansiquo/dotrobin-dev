@@ -16,3 +16,4 @@
 - Never change DNS, HTTPS settings, account permissions or hosting providers as part of a content/style edit.
 
 - Write 'Resume' without accents in all visible text.
+- The Trail Map theme is the site's approved look on every page, in place of the warm paper design: snow, ink, blue and green, the contour lines in `topo.svg`, section headers on a thick ink rule and white cards under ink trail signs, all from the one shared stylesheet `site.css`.
