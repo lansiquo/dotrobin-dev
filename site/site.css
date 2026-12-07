@@ -105,15 +105,17 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .stage b{padding-top:3px;font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg)}
 .stage .l{margin-top:8px;padding-top:6px;border-top:1px solid var(--line);color:var(--muted)}
 @container (max-width:380px){.stage p:not(.l){display:block}.stage b{margin-right:6px}}
-@container (max-width:240px){.sign{gap:8px;padding:10px 12px;letter-spacing:.06em}.stat{padding:16px 14px 0}.stat+p{padding:8px 14px 18px}}
+@container (max-width:240px){.sign{gap:8px;padding:10px 12px;letter-spacing:.06em}.pointer h3{padding:16px 14px 0}.stat{padding:8px 14px 0}.stat+p{padding:8px 14px 18px}}
 .homepage code{font:.85em var(--mono)}
 
 /* Tools: one card per tool, the whole card a link: sign with number and name, the figure, then the line. */
 .pointer li{container-type:inline-size}
 .pointer a{display:flex;flex-direction:column;height:100%}
 .pointer .sign{font-size:12.5px}
-.pointer .sign span::after{content:"·"/"";margin-left:12px}
-.stat{margin:0;padding:20px 22px 0;font:13px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+/* Card titles on Home and Work: one style, Inter Semibold. */
+.pointer h3,.content.work .p h3{font:600 26px/1.2 var(--sans);letter-spacing:-.02em;color:var(--fg);text-wrap:balance}
+.pointer h3{margin:0;padding:18px 22px 0}
+.stat{margin:0;padding:8px 22px 0;font:13px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
 .stat+p{margin:0;padding:10px 22px 22px;font-size:15.5px;color:var(--text);text-wrap:pretty}
 .pointer a:is(:hover,:focus-visible){border-color:var(--blue)}
 .pointer a:is(:hover,:focus-visible) .sign{background:var(--blue)}
@@ -144,6 +146,8 @@ ul.pointer,ul.key-list{list-style:none;margin:0;padding:0}
 .content h1{font:400 clamp(44px,11vw,76px)/1.02 var(--serif);letter-spacing:-.01em;margin:14px 0 0;overflow-wrap:anywhere;text-wrap:balance}
 .content h1 em{font-style:italic;color:var(--accent)}
 .content .dek{font:italic clamp(22px,6vw,26px)/1.3 var(--serif);color:var(--fg);margin:16px 0 0;text-wrap:balance}
+/* The dek link takes a real 44px minimum height whichever font renders; the negative margins keep the line box at one line height. */
+.content .dek a{display:inline-block;min-height:44px;padding-block:max(0px,calc((44px - 1lh)/2));margin-block:min(0px,calc((1lh - 44px)/2))}
 .project-resources{margin:-16px 0 0}
 .resource-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .resource-actions{display:flex;flex-wrap:wrap;gap:12px}
@@ -296,7 +300,7 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 /* Work page (work.html): one sign card per tool, two across from 1024px with the factory spanning both; then the disclosure card under its own sign. */
 .work .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:8px}
 .work .p{display:flex;flex-direction:column;border:1.5px solid var(--fg);background:var(--card)}
-.content.work h3{margin:16px 22px 0;font-size:30px;line-height:1.2}
+.content.work .p h3{margin:16px 22px 0}
 .content.work .p p{margin:6px 22px 0}
 .content.work .p p:last-child{margin-bottom:18px}
 .content.work .disc p{margin:14px 22px 0}
