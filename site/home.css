@@ -21,6 +21,7 @@ ul{list-style:none}
 .brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:var(--mono);color:var(--fg)}
 .site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
 .site-nav a{display:inline-flex;align-items:center;min-height:44px}
+.site-nav a,.links a{justify-content:center;min-width:44px}
 .site-nav .btn,.cta{border-radius:4px;background:var(--fg);color:#fff}
 .site-nav .btn{min-height:44px;padding:0 16px}
 .btn:is(:hover,:focus-visible),.cta:is(:hover,:focus-visible){background:var(--blue)}
