@@ -1,29 +1,24 @@
-/* Lab writeups: overview facts, result, the attack path as a numbered trail and remediation in plain columns, in the Trail Map palette (site.css). Loaded after site.css on the five writeups only. */
-:root{--red:#c8372d}
+/* Lab writeups: overview facts, result, the attack path as a numbered line and remediation in plain columns, in the site palette (site.css). Loaded after site.css on the five writeups only. */
+:root{--red:#b91c1c}
 .content .environment{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:24px 0;padding:0}
-.content .environment li{margin:0;padding:14px 0;border-top:1.5px solid var(--fg);font-size:17px;overflow-wrap:anywhere}
-.content .result{display:inline-block;margin:0 0 12px;padding:4px 12px;border:1.5px solid var(--fg);border-radius:4px;background:var(--card);font:14px/1.6 var(--mono);color:var(--red)}
-mark.attack-key{background:none;color:var(--fg);border-bottom:1.5px solid var(--red);padding:0;font:inherit}
+.content .environment li{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:16.5px;overflow-wrap:anywhere}
+.content .result{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:6px;background:#fee2e2;font:600 14px/1.6 var(--sans);color:#991b1b}
+mark.attack-key{background:none;color:var(--fg);border-bottom:2px solid var(--red);padding:0;font:inherit}
 
-/* Attack path: a numbered trail (the dashed line and number squares come from site.css), one step per line. */
+/* Attack path: a solid line with blue number markers (from site.css), one step per line. */
 .attack-path{margin:28px 0}
 .content .attack-path li{counter-increment:attack-step;position:relative;margin:0;padding:0 0 18px 40px;color:var(--fg);line-height:1.5;overflow-wrap:anywhere}
 .content .attack-path li:last-child{padding-bottom:0}
 .attack-path ol{counter-reset:attack-step;margin:0 0 0 14px;padding:0}
-.attack-path li::before{content:counter(attack-step,decimal-leading-zero);top:0}
+.attack-path li::before{content:counter(attack-step,decimal-leading-zero);top:-2px}
 
 /* Remediation: plain columns, each finding beside its fix (stacked on narrow screens), between hairline rules. */
 .defense-panel{margin:28px 0;border-bottom:1px solid var(--line)}
 .finding-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;padding:22px 0;border-top:1px solid var(--line)}
 .finding-observation,.finding-defense{min-width:0}
-.pair-label{display:block;margin:0 0 6px;color:var(--muted)}
-.content .finding-pair h3{margin:0 0 8px;font-size:24px}
+.pair-label{display:block;margin:0 0 6px;color:var(--quiet)}
+.content .finding-pair h3{margin:0 0 8px;font-size:20px}
 .content .finding-pair p{margin:0}
-
-@media(max-width:650px){
-.finding-pair{grid-template-columns:minmax(0,1fr);gap:12px}
-}
-@media(max-width:600px){
-.content .environment{grid-template-columns:minmax(0,1fr)}
-}
+@media(max-width:650px){.finding-pair{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(max-width:600px){.content .environment{grid-template-columns:minmax(0,1fr)}}
 @media print{.finding-pair{break-inside:avoid}}
