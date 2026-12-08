@@ -58,9 +58,9 @@ img{max-width:100%;height:auto}
 .glance{padding:30px;border:1px solid var(--rule);border-radius:14px;background:var(--tint)}
 .glance h2{margin:0 0 18px;font:600 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--quiet)}
 .glance dl{margin:0}
-.glance div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 18px;padding:16px 0;border-top:1px solid var(--rule);align-items:baseline}
+.glance div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 18px;padding:16px 0;border-top:1px solid var(--rule);align-items:start}
 .glance div:first-child{border-top:0;padding-top:0}
-.glance dt{font:800 34px/1 var(--sans);letter-spacing:-.02em}
+.glance dt{padding-top:1px;font:800 34px/1 var(--sans);letter-spacing:-.02em}
 .glance dd{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
 .exp{display:flex;flex-wrap:wrap;gap:8px 34px;align-items:center;margin:0;padding:26px 0;border-block:1px solid var(--line);list-style:none;font:600 18px var(--sans);letter-spacing:-.01em;color:var(--text)}
 .exp li:first-child{font:400 15px var(--sans);letter-spacing:0;color:var(--quiet)}
@@ -154,7 +154,22 @@ img{max-width:100%;height:auto}
 @supports selector(::details-content){@media(min-width:1201px){.contents-menu summary{pointer-events:none}.contents-menu::details-content{content-visibility:visible}}}
 @media(min-width:1340px){.reading-toc{position:absolute;top:0;bottom:0;right:calc(100% + 32px);width:210px}.contents-menu{position:sticky;top:32px;max-height:calc(100vh - 64px);overflow:auto}}
 .reading-body{min-width:0}
-.reading-body>h2:first-child{margin-top:40px}
+.reading-body>.section-head:first-child{margin-top:40px}
+/* Section headings carry a "#" permalink after the text, outside the h2 so the heading's name stays the same.
+   The wrapper takes the heading's margins. With a mouse the "#" shows on hover; it always shows on focus and on touch screens. */
+.content .section-head{display:flex;align-items:baseline;gap:8px;margin:72px 0 8px}
+.content .section-head h2{margin:0}
+.permalink{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;font:600 22px/1 var(--sans);color:var(--blue)}
+.permalink:hover{text-decoration:underline;text-underline-offset:4px}
+@media(hover:hover){.permalink:not(:focus-visible){opacity:0}:is(.section-head,.sca-step-heading):hover .permalink{opacity:1}}
+/* Breadcrumb above the page title: Home / section / this page. */
+.crumbs{margin:-8px 0 20px;font-size:14px;line-height:1.5;color:var(--muted)}
+.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;margin:0;padding:0;list-style:none}
+.crumbs li{display:inline-flex;align-items:center}
+.crumbs li+li::before{content:"/";content:"/"/"";margin:0 8px;color:var(--quiet)}
+.crumbs a{display:inline-flex;align-items:center;min-height:28px;color:var(--blue);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}
+.crumbs a:is(:hover,:focus-visible){text-decoration-color:var(--blue);text-decoration-thickness:2px}
+.crumbs [aria-current]{color:var(--fg)}
 .content h3{font:700 22px/1.3 var(--sans);margin:36px 0 8px;color:var(--fg);text-wrap:balance}
 
 /* Numbered steps: solid line, blue number markers (pipeline stages; the attack path in writeups.css). */
@@ -176,7 +191,7 @@ img{max-width:100%;height:auto}
 .sca-workflow{list-style:none;margin:24px 0 32px;padding:0}
 .content .sca-workflow-step{position:relative;margin:40px 0 0;padding-left:60px}
 .sca-step-number{position:absolute;left:0;top:4px;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font:600 13px/1 var(--sans)}
-.content .sca-step-heading h3{margin:0}
+.content .sca-step-heading h3{margin:0}.content .sca-step-heading h3:has(+.permalink){display:inline;margin-right:8px}
 .sca-step-status{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
 .sca-output-card{margin:18px 0 0}
 .content .sca-output-title{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--muted)}
@@ -288,7 +303,7 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .content .lab-list h2.lab small{margin-left:10px;font:600 12.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--quiet)}
 .content .lab-list p{grid-column:2;margin:0}
 
-/* Work page: tool cards two across from 1024px, the factory spanning both; then the disclosure card. */
+/* Work page: cards two across from 1024px, the two tools on the first row; then the disclosure card. */
 .work .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:8px}
 .work .p,.work .disc{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:14px;padding:4px 0 6px}
 .content.work .p h3{margin:4px 26px 0;font:700 22px/1.4 var(--sans)}
@@ -306,7 +321,7 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 /* Transitions change colour only, and only when motion is welcome. */
 @media(prefers-reduced-motion:no-preference){.cta,.w3,.work .p,.project-link{transition:background-color .15s,border-color .15s,color .15s}}
 
-@media(min-width:1024px){.work .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.work .p.green{grid-column:1/-1}.work .p,.w3{display:grid;grid-template-rows:subgrid;gap:0}.work .p{grid-row:span 4}.w3{grid-row:span 6;justify-items:start}}
+@media(min-width:1024px){.work .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.work .p,.w3{display:grid;grid-template-rows:subgrid;gap:0}.work .p{grid-row:span 5}.w3{grid-row:span 6;justify-items:start}}
 
 /* Below 1024px the hero stacks: the At a glance card goes under the buttons; cards and lists go single column. */
 @media(max-width:1023.98px){
@@ -328,8 +343,8 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .intro{font-size:17.5px}
 .glance{padding:22px}
 .glance div{grid-template-columns:minmax(0,1fr);gap:6px}
-.glance dt{font-size:30px}
-.sec,.content h2{margin-top:56px;font-size:26px}
+.glance dt{padding-top:0;font-size:30px}
+.sec,.content h2,.content .section-head{margin-top:56px}.sec,.content h2{font-size:26px}
 .rows li{grid-template-columns:minmax(0,1fr);gap:0;padding-top:12px}
 .content{padding:40px 20px 0}
 .end{padding:0 20px 48px}
@@ -368,4 +383,4 @@ pre{padding:14px 16px}
 }
 
 /* Print: no navigation or buttons; the contact links show where they go. */
-@media print{.skip,.site-nav,.act{display:none}.reading-toc{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere}.w3,.stage,.work .p,.work .disc{break-inside:avoid}.homepage .links a::after{content:attr(href);margin-left:6px}}
+@media print{.skip,.site-nav,.act,.permalink{display:none}.reading-toc{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere}.w3,.stage,.work .p,.work .disc{break-inside:avoid}.homepage .links a::after{content:attr(href);margin-left:6px}}
