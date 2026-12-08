@@ -22,3 +22,6 @@ mark.attack-key{background:none;color:var(--fg);border-bottom:2px solid var(--re
 @media(max-width:650px){.finding-pair{grid-template-columns:minmax(0,1fr);gap:12px}}
 @media(max-width:600px){.content .environment{grid-template-columns:minmax(0,1fr)}}
 @media print{.finding-pair{break-inside:avoid}}
+/* Dark theme (site.css): the red underline and the result chip in the dark chip colours. */
+@media screen{:root[data-theme=dark]{--red:#f87171}:root[data-theme=dark] .content .result{background:#3f1d24;color:#fca5a5}}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]){--red:#f87171}:root:not([data-theme=light]) .content .result{background:#3f1d24;color:#fca5a5}}
