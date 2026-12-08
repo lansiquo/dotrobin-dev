@@ -1,16 +1,35 @@
-/* Lab writeups: overview facts, result, the attack path as a numbered line and remediation in plain columns, in the site palette (site.css). Loaded after site.css on the five writeups only. */
+/* Lab writeups: overview facts, result, the attack path as a diagram linked to its fixes and remediation in plain columns, in the site palette (site.css). Loaded after site.css on the five writeups only. */
 :root{--red:#b91c1c}
 .content .environment{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:24px 0;padding:0}
 .content .environment li{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:16.5px;overflow-wrap:anywhere}
 .content .result{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:6px;background:#fee2e2;font:600 14px/1.6 var(--sans);color:#991b1b}
 mark.attack-key{background:none;color:var(--fg);border-bottom:2px solid var(--red);padding:0;font:inherit}
 
-/* Attack path: a solid line with blue number markers (from site.css), one step per line. */
-.attack-path{margin:28px 0}
-.content .attack-path li{counter-increment:attack-step;position:relative;margin:0;padding:0 0 18px 40px;color:var(--fg);line-height:1.5;overflow-wrap:anywhere}
-.content .attack-path li:last-child{padding-bottom:0}
-.attack-path ol{counter-reset:attack-step;margin:0 0 0 14px;padding:0}
-.attack-path li::before{content:counter(attack-step,decimal-leading-zero);top:-2px}
+/* Attack path: a diagram, attack steps on the left with red arrows down to the goal, and on the right the fix that breaks them, each linked to its finding in Remediation (#fix-n, which links back to #step-n). One column without arrows at 640px and under. */
+:root{--st-bg:#fff5f5;--st-line:#f0b4b4;--st-n:#b91c1c;--goal-bg:#fee2e2;--goal-line:#dc2626;--arrow:#dc2626;--fx-bg:#f3f7ff;--fx-line:#bfd3fb;--dash:#94a3b8}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);row-gap:26px;margin:22px 0 6px}
+.chain .hd{font:600 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--quiet);margin-bottom:-12px}
+.chain .st{position:relative;padding:12px 14px;border:1px solid var(--st-line);border-radius:10px;background:var(--st-bg);display:flex;flex-direction:column;gap:4px;align-self:center}
+.chain .n{font:600 11.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.chain .st .n{color:var(--st-n)}
+.chain .t{overflow-wrap:anywhere}
+.chain .st .t{font:600 15px/1.35 var(--sans);color:var(--fg)}
+.chain .st:not(.goal)::after{content:"";position:absolute;left:50%;bottom:-23px;width:2px;height:14px;background:var(--arrow);transform:translateX(-50%)}
+.chain .st:not(.goal)::before{content:"";position:absolute;left:50%;bottom:-27px;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--arrow)}
+.chain .st.goal{border-color:var(--goal-line);background:var(--goal-bg)}
+.chain .ln{align-self:center;position:relative;height:0;border-top:2px dashed var(--dash);margin:0 4px}
+.chain .ln::after{content:"";position:absolute;right:-2px;top:-6px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid var(--dash)}
+.chain .fx{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:12px 14px;border:1px solid var(--fx-line);border-left:3px solid var(--blue);border-radius:10px;background:var(--fx-bg);text-decoration:none;color:var(--text)}
+.chain .fx .n,.chain .fx .go{color:var(--blue)}
+.chain .fx .t{font:600 14.5px/1.4 var(--sans);color:var(--fg)}
+.chain .fx .go{font:600 12.5px/1 var(--sans)}
+.chain a.fx:hover .go{text-decoration:underline}
+.finding-pair .breaks{display:block;margin:0 0 6px;font:600 12px/1.3 var(--mono);color:var(--st-n)}
+.finding-pair .breaks a{display:inline-block;min-width:24px;min-height:24px;line-height:24px;text-align:center;color:inherit}
+.chain .r1{grid-row:1}.chain .r2{grid-row:2}.chain .r3{grid-row:3}.chain .r4{grid-row:4}.chain .r5{grid-row:5}.chain .r6{grid-row:6}.chain .r7{grid-row:7}.chain .r8{grid-row:8}.chain .r9{grid-row:9}
+.chain .s2-3{grid-row:2/3}.chain .s2-4{grid-row:2/4}.chain .s2-5{grid-row:2/5}.chain .s3-6{grid-row:3/6}.chain .s4-6{grid-row:4/6}.chain .s4-7{grid-row:4/7}.chain .s5-8{grid-row:5/8}.chain .s6-7{grid-row:6/7}.chain .s7-8{grid-row:7/8}.chain .s8-9{grid-row:8/9}
+.chain .c1{grid-column:1}.chain .c2{grid-column:2}.chain .c3{grid-column:3}
+@media(max-width:640px){.chain{grid-template-columns:minmax(0,1fr);row-gap:10px}.chain .ln,.chain .hd.r,.chain .st::after,.chain .st::before{display:none}.chain .st,.chain .fx{grid-row:auto!important;grid-column:1!important}.chain .fx{margin:0 0 18px 18px}.chain .hd{margin-bottom:0}}
 
 /* Remediation: plain columns, each finding beside its fix (stacked on narrow screens), between hairline rules. */
 .defense-panel{margin:28px 0;border-bottom:1px solid var(--line)}
@@ -22,6 +41,6 @@ mark.attack-key{background:none;color:var(--fg);border-bottom:2px solid var(--re
 @media(max-width:650px){.finding-pair{grid-template-columns:minmax(0,1fr);gap:12px}}
 @media(max-width:600px){.content .environment{grid-template-columns:minmax(0,1fr)}}
 @media print{.finding-pair{break-inside:avoid}}
-/* Dark theme (site.css): the red underline and the result chip in the dark chip colours. */
-@media screen{:root[data-theme=dark]{--red:#f87171}:root[data-theme=dark] .content .result{background:#3f1d24;color:#fca5a5}}
-@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]){--red:#f87171}:root:not([data-theme=light]) .content .result{background:#3f1d24;color:#fca5a5}}
+/* Dark theme (site.css): the red underline, the result chip and the attack path diagram in the dark colours. */
+@media screen{:root[data-theme=dark]{--red:#f87171;--st-bg:#2a1418;--st-line:#7f1d1d;--st-n:#fca5a5;--goal-bg:#3f1d24;--goal-line:#f87171;--arrow:#f87171;--fx-bg:#111d33;--fx-line:#27406b;--dash:#64748b}:root[data-theme=dark] .content .result{background:#3f1d24;color:#fca5a5}}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]){--red:#f87171;--st-bg:#2a1418;--st-line:#7f1d1d;--st-n:#fca5a5;--goal-bg:#3f1d24;--goal-line:#f87171;--arrow:#f87171;--fx-bg:#111d33;--fx-line:#27406b;--dash:#64748b}:root:not([data-theme=light]) .content .result{background:#3f1d24;color:#fca5a5}}
