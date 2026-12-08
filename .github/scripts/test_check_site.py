@@ -178,8 +178,8 @@ class ResumeAccentTest(unittest.TestCase):
 
 class FactoryNumbersTest(unittest.TestCase):
     INDEX = '<span class="m">Ships · 111 PRs, 14 releases</span>'
-    FACTORY = ('<tr><th scope="row">Releases to December 1, 2026</th><td>{r}: x</td></tr>'
-               '<tr><th scope="row">Pull requests merged to December 1, 2026</th><td>{p}: y</td></tr>')
+    FACTORY = ('<tr><th scope="row">Releases to December 7, 2026</th><td>{r}: x</td></tr>'
+               '<tr><th scope="row">Pull requests merged to December 7, 2026</th><td>{p}: y</td></tr>')
 
     def test_equal_numbers_pass(self):
         self.assertEqual(check_site.factory_number_problems(self.INDEX, self.FACTORY.format(p=111, r=14)), [])
@@ -216,8 +216,8 @@ class FactoryNumbersTest(unittest.TestCase):
             '<!-- <span>Ships · 111 PRs, 14 releases</span> -->', self.FACTORY.format(p=111, r=14)), [])
 
     def test_no_home_tag_with_missing_or_duplicated_factory_total_fails(self):
-        releases_only = '<tr><th scope="row">Releases to December 1, 2026</th><td>14: x</td></tr>'
-        prs_only = '<tr><th scope="row">Pull requests merged to December 1, 2026</th><td>111: y</td></tr>'
+        releases_only = '<tr><th scope="row">Releases to December 7, 2026</th><td>14: x</td></tr>'
+        prs_only = '<tr><th scope="row">Pull requests merged to December 7, 2026</th><td>111: y</td></tr>'
         for factory in (releases_only, prs_only, "", self.FACTORY.format(p=111, r=14) * 2,
                         self.FACTORY.format(p=111, r=14) + prs_only, self.FACTORY.format(p=111, r=14) + releases_only):
             with self.subTest(factory=factory):
