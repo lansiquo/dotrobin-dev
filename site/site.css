@@ -72,9 +72,9 @@ img{max-width:100%;height:auto}
 .w3 .bl{margin:16px 0 14px;font-size:14.5px;color:var(--muted)}
 .w3 p{margin:0;font-size:15.5px;color:var(--text)}
 .w3 a,.more-link{display:inline-flex;align-items:center;gap:.3em;min-height:44px;font-weight:600;font-size:15px;color:var(--blue)}
-.w3 a{margin-top:auto;padding-top:6px}
-.w3 a:is(:hover,:focus-visible),.more-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
-.w3:has(a:is(:hover,:focus-visible)){border-color:var(--blue)}
+.w3 a{padding-top:6px}
+.w3 a:is(:hover,:focus-visible),.more-link:is(:hover,:focus-visible),.content.work .l a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+.w3:has(a:is(:hover,:focus-visible)),.work .p:has(a:is(:hover,:focus-visible)){border-color:var(--blue)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
 .rows{margin:0;padding:0;list-style:none}
 .rows li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:4px 0;border-top:1px solid var(--line);font-size:15.5px;align-items:baseline}
@@ -291,25 +291,22 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 /* Work page: tool cards two across from 1024px, the factory spanning both; then the disclosure card. */
 .work .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:8px}
 .work .p,.work .disc{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:14px;padding:4px 0 6px}
-.content.work .p h3{margin:4px 26px 0}
+.content.work .p h3{margin:4px 26px 0;font:700 22px/1.4 var(--sans)}
 .content.work .p p{margin:6px 26px 0}
 .content.work .p .stat{margin-top:20px}
 .content.work .p p:last-child{margin-bottom:16px}
 .content.work .disc h3{margin:22px 26px 0}
 .content.work .disc p{margin:10px 26px 0}
 .stat,.content .stat{margin:0;font:800 22px/1.3 var(--sans);letter-spacing:-.01em;color:var(--blue)}
-.content.work .p h3{font:700 22px/1.4 var(--sans)}
-.content.work .l{margin-top:10px;font-size:15px;color:var(--muted)}
+.content.work .l{font-size:15px;color:var(--muted)}
 .content.work .disc .l{margin-bottom:12px}
 .content.work .l a{display:inline-flex;align-items:center;gap:.25em;min-height:44px;padding-block:0;font-weight:600;color:var(--blue);text-decoration:none}
-.content.work .l a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
-.work .p:has(a:is(:hover,:focus-visible)){border-color:var(--blue)}
 .work .disc{margin-top:22px}
 
 /* Transitions change colour only, and only when motion is welcome. */
 @media(prefers-reduced-motion:no-preference){.cta,.w3,.work .p,.project-link{transition:background-color .15s,border-color .15s,color .15s}}
 
-@media(min-width:1024px){.work .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.work .p.green{grid-column:1/-1}}
+@media(min-width:1024px){.work .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.work .p.green{grid-column:1/-1}.work .p,.w3{display:grid;grid-template-rows:subgrid;gap:0}.work .p{grid-row:span 4}.w3{grid-row:span 6;justify-items:start}}
 
 /* Below 1024px the hero stacks: the At a glance card goes under the buttons; cards and lists go single column. */
 @media(max-width:1023.98px){
