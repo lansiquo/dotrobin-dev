@@ -24,6 +24,11 @@ img{max-width:100%;height:auto}
 .site-nav a:not(.cta){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 .site-nav a:not(.cta):is(:hover,:focus-visible),.brand:is(:hover,:focus-visible),.site-nav [aria-current]{color:var(--fg);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
 .site-nav .cta{order:1;padding:0 16px;font-size:14px}
+/* Dark mode button (theme.js) after Contact: a moon in light, a sun in dark; hidden until theme.js sets data-theme. */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-left:4px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);cursor:pointer;padding:0}
+.theme-toggle svg{width:18px;height:18px}
+:root:not([data-theme]) .theme-toggle,.theme-toggle .sun,:root[data-theme=dark] .theme-toggle .moon{display:none}
+:root[data-theme=dark] .theme-toggle .sun{display:block}
 
 /* Buttons: blue primary, white secondary with an ink edge. */
 .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;font:600 15px var(--sans)}
@@ -338,6 +343,31 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .brief div{grid-template-columns:minmax(0,1fr);gap:2px}
 pre{padding:14px 16px}
 .more summary{padding:0 16px}
+}
+
+/* Dark theme, screen only so print stays light. theme.js sets data-theme on <html>: the saved choice
+   (localStorage "theme") or the system setting. Without JavaScript the same tokens follow prefers-color-scheme. */
+@media screen{
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f172a;--fg:#f8fafc;--text:#cbd5e1;--muted:#a3b1c6;--quiet:#94a3b8;--line:#243047;--rule:#243047;--edge:#64748b;--code:#1a2436;--tint:#131d30;--blue:#7cb0ff;--blue-dark:#a9cbff;--green:#4ade80;--ok:#4ade80}
+:root[data-theme=dark] .skip,:root[data-theme=dark] .cta,:root[data-theme=dark] .stage .n,:root[data-theme=dark] .attack-path li::before,:root[data-theme=dark] .sca-step-number,:root[data-theme=dark] .contact-copy,:root[data-theme=dark] .content .lab-list li::before{color:#0f172a}
+:root[data-theme=dark] .cta.ghost{background:transparent;color:var(--fg)}
+:root[data-theme=dark] .project-link,:root[data-theme=dark] .contact-dialog{background:var(--tint)}
+:root[data-theme=dark] .sev.hi{background:#3f1d24;color:#fca5a5}
+:root[data-theme=dark] .sev.me{background:#3b2a10;color:#fcd34d}
+:root[data-theme=dark] .sev.lo{background:#0f2d44;color:#7dd3fc}
+:root[data-theme=dark] .content p a,:root[data-theme=dark] .content li a{text-decoration-color:#3f5f99}
+:root[data-theme=dark] img{opacity:.92}
+}
+@media screen and (prefers-color-scheme:dark){
+:root:not([data-theme=light]){color-scheme:dark;--bg:#0f172a;--fg:#f8fafc;--text:#cbd5e1;--muted:#a3b1c6;--quiet:#94a3b8;--line:#243047;--rule:#243047;--edge:#64748b;--code:#1a2436;--tint:#131d30;--blue:#7cb0ff;--blue-dark:#a9cbff;--green:#4ade80;--ok:#4ade80}
+:root:not([data-theme=light]) .skip,:root:not([data-theme=light]) .cta,:root:not([data-theme=light]) .stage .n,:root:not([data-theme=light]) .attack-path li::before,:root:not([data-theme=light]) .sca-step-number,:root:not([data-theme=light]) .contact-copy,:root:not([data-theme=light]) .content .lab-list li::before{color:#0f172a}
+:root:not([data-theme=light]) .cta.ghost{background:transparent;color:var(--fg)}
+:root:not([data-theme=light]) :is(.project-link,.contact-dialog){background:var(--tint)}
+:root:not([data-theme=light]) .sev.hi{background:#3f1d24;color:#fca5a5}
+:root:not([data-theme=light]) .sev.me{background:#3b2a10;color:#fcd34d}
+:root:not([data-theme=light]) .sev.lo{background:#0f2d44;color:#7dd3fc}
+:root:not([data-theme=light]) :is(.content p a,.content li a){text-decoration-color:#3f5f99}
+:root:not([data-theme=light]) img{opacity:.92}
 }
 
 /* Print: no navigation or buttons; the contact links show where they go. */
