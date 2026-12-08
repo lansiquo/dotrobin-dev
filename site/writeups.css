@@ -14,8 +14,8 @@ mark.attack-key{background:none;color:var(--fg);border-bottom:2px solid var(--re
 .chain .st .n{color:var(--st-n)}
 .chain .t{overflow-wrap:anywhere}
 .chain .st .t{font:600 15px/1.35 var(--sans);color:var(--fg)}
-.chain .st:not(.goal)::after{content:"";position:absolute;left:50%;bottom:-23px;width:2px;height:14px;background:var(--arrow);transform:translateX(-50%)}
-.chain .st:not(.goal)::before{content:"";position:absolute;left:50%;bottom:-27px;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--arrow)}
+.chain .st:not(.goal)::after{content:"";position:absolute;left:50%;bottom:-18px;width:2px;height:14px;background:var(--arrow);transform:translateX(-50%)}
+.chain .st:not(.goal)::before{content:"";position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--arrow)}
 .chain .st.goal{border-color:var(--goal-line);background:var(--goal-bg)}
 .chain .ln{align-self:center;position:relative;height:0;border-top:2px dashed var(--dash);margin:0 4px}
 .chain .ln::after{content:"";position:absolute;right:-2px;top:-6px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid var(--dash)}
@@ -29,6 +29,8 @@ mark.attack-key{background:none;color:var(--fg);border-bottom:2px solid var(--re
 .chain .r1{grid-row:1}.chain .r2{grid-row:2}.chain .r3{grid-row:3}.chain .r4{grid-row:4}.chain .r5{grid-row:5}.chain .r6{grid-row:6}.chain .r7{grid-row:7}.chain .r8{grid-row:8}.chain .r9{grid-row:9}
 .chain .s2-3{grid-row:2/3}.chain .s2-4{grid-row:2/4}.chain .s2-5{grid-row:2/5}.chain .s3-6{grid-row:3/6}.chain .s4-6{grid-row:4/6}.chain .s4-7{grid-row:4/7}.chain .s5-8{grid-row:5/8}.chain .s6-7{grid-row:6/7}.chain .s7-8{grid-row:7/8}.chain .s8-9{grid-row:8/9}
 .chain .c1{grid-column:1}.chain .c2{grid-column:2}.chain .c3{grid-column:3}
+/* A step broken by a one-step fix fills its row, so its edges meet the fix box's. */
+@media(min-width:641px){.chain:has(.s2-3) .st.r2,.chain:has(.s6-7) .st.r6,.chain:has(.s7-8) .st.r7,.chain:has(.s8-9) .st.r8{align-self:stretch;justify-content:center}}
 @media(max-width:640px){.chain{grid-template-columns:minmax(0,1fr);row-gap:10px}.chain .ln,.chain .hd.r,.chain .st::after,.chain .st::before{display:none}.chain .st,.chain .fx{grid-row:auto!important;grid-column:1!important}.chain .fx{margin:0 0 18px 18px}.chain .hd{margin-bottom:0}}
 
 /* Remediation: plain columns, each finding beside its fix (stacked on narrow screens), between hairline rules. */
