@@ -17,3 +17,4 @@
 
 - Write 'Resume' without accents in all visible text.
 - The Recruiter brief look is the site's approved look on every page: a white page, Inter for all text (JetBrains Mono only in code), the blue `#1d4ed8` accent, hairline rules, 14px-radius cards and blue numbered markers on solid lines, all from the one shared stylesheet `site.css` (`writeups.css` adds the writeup-only rules). No map art, contour lines, dashed trails or serif display type.
+- Give no id or class a name that starts with `ad-`, `adv-` or `ads`: ad blockers hide those elements.

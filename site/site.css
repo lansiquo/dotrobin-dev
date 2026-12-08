@@ -23,7 +23,7 @@ img{max-width:100%;height:auto}
 .site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 30px}
 .site-nav a:not(.cta){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 .site-nav a:not(.cta):is(:hover,:focus-visible),.brand:is(:hover,:focus-visible),.site-nav [aria-current]{color:var(--fg);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
-.site-nav .cta{padding:0 16px;font-size:14px}
+.site-nav .cta{order:1;padding:0 16px;font-size:14px}
 
 /* Buttons: blue primary, white secondary with an ink edge. */
 .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;font:600 15px var(--sans)}
@@ -88,8 +88,6 @@ img{max-width:100%;height:auto}
 .homepage .links{display:flex;flex-wrap:wrap;gap:0 22px}
 .homepage .links a{display:inline-flex;align-items:center;min-height:44px}
 .homepage .links a:is(:hover,:focus-visible){color:var(--fg);text-decoration:underline;text-underline-offset:4px}
-.site-note{margin:12px 0 0;font-size:13.5px;line-height:1.6;color:var(--quiet)}
-.site-note a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- Reading pages ---------- */
 .content{max-width:760px;margin:0 auto;padding:64px 24px 0}
