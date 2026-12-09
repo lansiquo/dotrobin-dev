@@ -385,7 +385,7 @@ pre{padding:14px 16px}
 /* Reading tools: Wrap, Expand all and Copy link. They work through reading.js, so they show only once theme.js has set
    data-theme on <html> (before the first paint): without scripts none shows. Below 641px each result table reads as stacked
    rows, every cell under its column heading (data-label); the table stays one table, so screen readers still get its headings. */
-.page-tools,.wrap-toggle{display:none}
+.page-tools,.tool.wrap-toggle{display:none}
 :root[data-theme] .page-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 20px}
 :root[data-theme] .wrap-toggle{display:flex;margin:18px 0 -8px auto}
 .tool{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--quiet);border-radius:8px;background:transparent;color:var(--blue);font:600 14px/1.4 var(--sans);cursor:pointer}
