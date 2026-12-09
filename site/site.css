@@ -397,7 +397,7 @@ pre{padding:14px 16px}
 @media(max-width:640px){
 .table-scroll:has(td[data-label]),.sca-table-scroll{overflow:visible}
 .table-scroll .sca-results,.sca-table-scroll .sca-results{min-width:0}
-.sca-results:has(td[data-label]),.sca-results:has(td[data-label]) :is(tbody,tr){display:block}
+.sca-results:has(td[data-label]),.sca-results:has(td[data-label]) :is(caption,tbody,tr){display:block}
 .sca-results:has(td[data-label]) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sca-results tr:has(td[data-label]){padding:8px 0;border-bottom:1px solid var(--edge)}
 .sca-results :is(th,td)[data-label]{display:block;padding:4px 0;border:0;white-space:normal;overflow-wrap:anywhere}
