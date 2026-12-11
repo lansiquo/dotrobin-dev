@@ -61,6 +61,7 @@ img{max-width:100%;height:auto}
 .glance div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 18px;padding:16px 0;border-top:1px solid var(--rule);align-items:start}
 .glance div:first-child{border-top:0;padding-top:0}
 .glance dt{padding-top:1px;font:800 34px/1 var(--sans);letter-spacing:-.02em}
+@media(min-width:601px){.glance dt.stat-center{text-align:center}}
 .glance dd{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
 .exp{display:flex;flex-wrap:wrap;gap:8px 34px;align-items:center;margin:0;padding:26px 0;border-block:1px solid var(--line);list-style:none;font:600 18px var(--sans);letter-spacing:-.01em;color:var(--text)}
 .exp li:first-child{font:400 15px var(--sans);letter-spacing:0;color:var(--quiet)}
