@@ -46,3 +46,9 @@ mark.attack-key{background:none;color:var(--fg);border-bottom:2px solid var(--re
 /* Dark theme (site.css): the red underline, the result chip and the attack path diagram in the dark colours. */
 @media screen{:root[data-theme=dark]{--red:#f87171;--st-bg:#2a1418;--st-line:#7f1d1d;--st-n:#fca5a5;--goal-bg:#3f1d24;--goal-line:#f87171;--arrow:#f87171;--fx-bg:#111d33;--fx-line:#27406b;--dash:#64748b}:root[data-theme=dark] .content .result{background:#3f1d24;color:#fca5a5}}
 @media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]){--red:#f87171;--st-bg:#2a1418;--st-line:#7f1d1d;--st-n:#fca5a5;--goal-bg:#3f1d24;--goal-line:#f87171;--arrow:#f87171;--fx-bg:#111d33;--fx-line:#27406b;--dash:#64748b}:root:not([data-theme=light]) .content .result{background:#3f1d24;color:#fca5a5}}
+/* Centre the step label and text inside each red attack-step box, including the goal box, so they sit above and below the centred red down-arrows. */
+.chain .st{text-align:center}
+/* Centre each column header over its column, and centre the fix-box label, text and link like the step boxes. */
+.chain .hd,.chain .fx{text-align:center}
+/* Centre the Attack path heading and its "#" link, as a pair, over the diagram. Only the section heading directly before the chain diagram; other headings stay left-aligned. */
+.reading-body>.section-head:has(+ .chain){justify-content:center}
