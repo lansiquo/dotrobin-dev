@@ -83,6 +83,9 @@ img{max-width:100%;height:auto}
 .w3 p{margin:0;font-size:15.5px;color:var(--text)}
 .w3 a,.more-link{display:inline-flex;align-items:center;gap:.3em;min-height:44px;font-weight:600;font-size:15px;color:var(--blue)}
 .w3 a{padding-top:6px}
+.g4 .w3.feat{grid-column:1/-1;align-items:center;text-align:center;border-color:var(--blue);background:var(--tint)}
+.w3.feat p{max-width:62ch}
+.feat-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px}
 .w3 a:is(:hover,:focus-visible),.more-link:is(:hover,:focus-visible),.content.work .l a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
 .w3:has(a:is(:hover,:focus-visible)),.work .p:has(a:is(:hover,:focus-visible)){border-color:var(--blue)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
@@ -419,3 +422,4 @@ pre{padding:14px 16px}
    repeated, and external links followed by where they go. reading.js also opens the blocks for browsers without ::details-content. */
 @media print{.skip,.site-nav,.end nav,.act,.permalink,.crumbs,.page-tools,.wrap-toggle,.log-download,.more summary{display:none!important}.more::details-content{content-visibility:visible}.more:not([open]),.more[open]{padding:0}.table-scroll,.sca-table-scroll{overflow:visible}.table-scroll .sca-results,.sca-table-scroll .sca-results{min-width:0}.sca-results :is(th,td),.sca-results :is(th,td) :is(code,small){white-space:normal!important;overflow-wrap:anywhere}.sca-results thead{display:table-header-group}.sca-results tr{break-inside:avoid}.content a[href^="http"]::after{content:" (" attr(href) ")";overflow-wrap:anywhere}.reading-toc{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere}.w3,.stage,.work .p,.work .disc{break-inside:avoid}.homepage .links a::after{content:attr(href);margin-left:6px}}
 @media(min-width:601px){.glance dt{text-align:center}}
+@media(min-width:1024px){.g4 .w3.feat{display:flex;grid-row:auto}}
