@@ -323,7 +323,7 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 .content .lab-list p{grid-column:2;margin:0}
 
 /* Work page: cards two across from 1024px, the two tools on the first row; then the disclosure card. */
-.work .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:8px}
+.work .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:20px}
 .work .p,.work .disc{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:14px;padding:4px 0 6px}
 .content.work .p h3{margin:4px 26px 0;font:700 22px/1.4 var(--sans)}
 .content.work .p p{margin:6px 26px 0}
