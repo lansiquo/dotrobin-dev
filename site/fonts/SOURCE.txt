@@ -1,9 +1,3 @@
-Space Grotesk by Florian Karsten / The Space Grotesk Project Authors.
-Source: https://github.com/floriankarsten/space-grotesk
-Revision: 03507d024a01282884232081fc6011c09ff4e849
-Original asset: fonts/woff2/SpaceGrotesk[wght].woff2
-Distributed unchanged under SIL Open Font License 1.1; see OFL-Space-Grotesk.txt.
-
 Inter by The Inter Project Authors (Rasmus Andersson).
 Source: https://github.com/rsms/inter
 Release: v4.1 (tag commit e3a3d4c57d5ecc01453a575621882a384c1995a3), asset Inter-4.1.zip (SHA-256 9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e)
@@ -15,12 +9,6 @@ Source: https://github.com/JetBrains/JetBrainsMono
 Release: v2.304 (tag commit cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9), asset JetBrainsMono-2.304.zip (SHA-256 6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf)
 Original asset: fonts/webfonts/JetBrainsMono-Regular.woff2 (jetbrains-mono-regular.woff2)
 Distributed unchanged under SIL Open Font License 1.1; see OFL-JetBrains-Mono.txt (OFL.txt in the release).
-
-Inter Medium by The Inter Project Authors (Rasmus Andersson).
-Source: https://github.com/rsms/inter
-Release: v4.1, asset Inter-4.1.zip (SHA-256 9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e, the same archive as inter-regular.woff2 above)
-Original asset: web/Inter-Medium.woff2 (inter-medium.woff2)
-Distributed unchanged under SIL Open Font License 1.1; see OFL-Inter.txt (LICENSE.txt in the release).
 
 Inter Regular, Latin subset (inter-regular-latin.woff2), used by every page.
 Made from inter-regular.woff2 above (SHA-256 e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085) with fontTools 4.55.3 (pyftsubset, brotli 1.1.0): the Unicode ranges U+0000-00FF and the rest below (first chosen to match the Instrument Serif files the site no longer uses), plus U+2190, U+2192, U+25A0 and U+25C6 (U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+25A0, U+25C6, U+FEFF, U+FFFD); the subset drops the GSUB feature cv14 and name ID 277 ("Alternate capital sharp S"), leaving 35 of the original's 36 name records, and keeps every other name record and every other GSUB and GPOS feature; no outlines changed.
