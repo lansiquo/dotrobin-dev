@@ -66,9 +66,14 @@ img{max-width:100%;height:auto}
 @media(min-width:601px){.glance dt.stat-center{text-align:center}}
 .glance dd{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
 /* As in the picked mock: 64px under the hero plus 48px (96px once the hero stacks). */
-.exp{margin:112px 0 0;padding:1.6rem 0;border-block:1px solid var(--line)}
+.exp{margin:72px 0 0;padding:0 0 1.6rem;border-bottom:1px solid var(--line)}
+.exp .sec{margin-top:0;margin-bottom:24px}
 .exp ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:0;padding:0;list-style:none}
-.exp li{display:flex;flex-direction:column;gap:.25rem}
+.exp ol>li{display:flex;flex-direction:column;gap:.25rem}
+.exp ul{list-style:disc;margin:.5rem 0 0;padding-left:1.1rem;font-size:.95rem;line-height:1.5;color:var(--text)}
+.exp ul li+li{margin-top:.4rem}
+.jobs h3{margin:28px 0 0}
+.jobs .when{margin:2px 0 8px;font-size:15px;color:var(--muted)}
 .exp li b{font-size:1.05rem;color:var(--fg)}
 .exp li span{font-size:.95rem;line-height:1.4;color:var(--text)}
 .exp .yr{font-size:.85rem;line-height:1.6;color:var(--muted)}
@@ -86,6 +91,7 @@ img{max-width:100%;height:auto}
 .g4 .w3.feat{grid-column:1/-1;align-items:center;text-align:center;border-color:var(--blue);background:var(--tint)}
 .w3.feat p{max-width:62ch}
 .feat-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px}
+.w3:not(.feat) .feat-links{justify-content:flex-start}
 .w3 a:is(:hover,:focus-visible),.more-link:is(:hover,:focus-visible),.content.work .l a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
 .w3:has(a:is(:hover,:focus-visible)),.work .p:has(a:is(:hover,:focus-visible)){border-color:var(--blue)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
@@ -340,7 +346,7 @@ figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
 @media(max-width:1023.98px){
 .intro-grid{padding-top:48px}
 .glance{margin-top:40px}
-.exp{margin-top:96px}
+.exp{margin-top:56px}
 .two{grid-template-columns:minmax(0,1fr);gap:0}
 .bar{--pad:32px}
 .wrap,.homepage .foot{padding-left:32px;padding-right:32px}
